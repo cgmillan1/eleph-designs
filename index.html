@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eleph Designs Utah</title>
 <meta name="description" content="Custom accent walls, built-ins, fireplace walls, limewash and wallpaper in Utah. Text Oscar at 801-735-4184.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Eleph Designs | Custom walls in Utah">
+<meta property="og:description" content="Accent walls, built-ins, fireplace walls, limewash and wallpaper. Text Oscar at 801-735-4184.">
+<meta property="og:image" content="https://cgmillan1.github.io/eleph-designs/img/og.jpg"><meta property="og:url" content="https://cgmillan1.github.io/eleph-designs/">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121110">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +58,7 @@ nav.top.hid{transform:translateY(-100%)}
 .lang{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(236,231,223,.45);overflow:hidden}
 .lang button{all:unset;cursor:pointer;padding:8px 12px;font-weight:700;font-size:13px}
 .lang button[aria-pressed=true]{background:var(--plaster);color:var(--char)}
+.lang button:focus-visible{outline:3px solid var(--wood2);outline-offset:-3px;border-radius:999px}
 @media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px max(5vw,18px) clamp(40px,8vh,90px);overflow:hidden}
@@ -95,7 +101,7 @@ button.pill{cursor:pointer;font-weight:600;font-size:13px;letter-spacing:0;min-h
 .pick .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
 .plist{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
 .plist button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;padding:18px 0;border-bottom:1px solid var(--line)}
-.plist .nm{font-size:clamp(28px,3.4vw,44px);font-weight:800;font-stretch:68%;color:#b7afa3;transition:color .3s}
+.plist .nm{font-size:clamp(28px,3.4vw,44px);font-weight:800;font-stretch:68%;color:#7a7266;transition:color .3s}
 .plist .ds{grid-column:1/-1;font-size:16px;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s;opacity:0}
 .plist .ar{font-size:24px;color:var(--wood);opacity:0;transform:translateX(-8px);transition:.3s}
 .plist button[aria-selected=true] .nm{color:var(--ink)}
@@ -172,6 +178,14 @@ textarea{min-height:100px;resize:vertical}
 .types label{display:inline-flex;align-items:center;gap:8px;background:#121110;border:1.5px solid #36322d;border-radius:999px;padding:0 15px;min-height:44px;cursor:pointer}
 .types label:has(input:checked){border-color:var(--wood2);background:#2a2018}
 .types input{min-height:0;accent-color:var(--wood2)}
+.file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fbox{display:flex;align-items:center;gap:14px;min-height:50px;padding:6px 6px 6px 6px;border:1.5px dashed #4a443d;border-radius:12px;background:#121110;cursor:pointer;transition:border-color .2s}
+.fbox b{display:inline-flex;align-items:center;gap:8px;background:var(--plaster);color:var(--char);font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px}
+.fbox b::before{content:"+";font-size:18px;line-height:1}
+.fbox em{font-style:normal;font-weight:500;color:#aaa399;font-size:14px}
+.file:hover .fbox,.file input:focus-visible+.fbox{border-color:var(--wood2)}
+.file input:focus-visible+.fbox{outline:3px solid var(--wood2);outline-offset:3px}
+.fbox.has{border-style:solid;border-color:var(--wood2)}.fbox.has em{color:var(--plaster)}
 .ok{display:none;grid-column:1/-1;padding:14px 16px;border-radius:12px}
 .ok.show{display:block}
 @media(max-width:860px){.contact .grid{grid-template-columns:1fr}form{grid-template-columns:1fr}}
@@ -263,7 +277,7 @@ footer .fl{display:flex;gap:20px;flex-wrap:wrap}
       <label><span data-i="qC">City</span><input id="fc" autocomplete="address-level2" placeholder="Lehi, Draper, Orem..."></label>
       <label><span data-i="qW">When?</span><select id="fw"><option data-i="w1">As soon as possible</option><option data-i="w2">In 1 to 3 months</option><option data-i="w3">Just getting ideas</option></select></label>
       <label class="full"><span data-i="qD">Room and wall size</span><textarea id="fd" data-ip="qDp" placeholder="Living room, wall is about 14 ft wide with a TV and fireplace"></textarea></label>
-      <label class="full"><span data-i="qF">Photos of the wall (optional)</span><input type="file" accept="image/*" multiple id="ff"></label>
+      <label class="full file"><span data-i="qF">Photos of the wall (optional)</span><input type="file" accept="image/*" multiple id="ff"><span class="fbox"><b data-i="fB">Add photos</b><em id="fN" data-i="fN">No photos yet</em></span></label>
       <button class="btn wood full" type="submit" style="justify-content:center"><span data-i="qS">Send to Oscar</span><span class="arr">→</span></button>
       <p class="ok" id="ok" role="status"></p>
     </form>
@@ -273,7 +287,7 @@ footer .fl{display:flex;gap:20px;flex-wrap:wrap}
 <footer class="dark">
   <a class="logo" href="#top" style="font-size:18px">ELEPH DESIGNS</a>
   <span class="mute" data-i="fU">Custom walls in Utah</span>
-  <div class="fl"><a href="https://www.instagram.com/elephdesigns.ut/">Instagram</a><a href="sms:8017354184">801-735-4184</a><a href="app.html" data-i="crew">Crew login</a></div>
+  <div class="fl"><a href="https://www.instagram.com/elephdesigns.ut/">Instagram</a><a href="sms:8017354184">801-735-4184</a></div>
 </footer>
 
 <dialog id="lb"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="Close">✕</button></dialog>
@@ -282,8 +296,8 @@ footer .fl{display:flex;gap:20px;flex-wrap:wrap}
 <script>
 {
 const T={
-en:{n1:"What we build",n2:"Inside a job",n3:"Work",n4:"Free quote",h1a:"Custom walls,",h1b:"built in Utah",h1c:"by Oscar.",lead:"Accent walls, built-ins, fireplace walls, limewash and wallpaper. Oscar designs every wall with you and his crew builds it in your home.",c1:"Get a free quote",c2:"Text Oscar",capt:"Sculpted accent wall",again:"Play again",s1:"people follow Oscar's walls on Instagram, from first stud to final reveal.",s2:"See @elephdesigns.ut →",bH:"What Oscar builds",qc:"Oscar, on one of his powder rooms",jH:"Inside one job",jP:"A plain powder room in Utah, taken from Oscar's own video of the job.",wH:"More walls",wP:"Every project is on Instagram →",qH:"Tell Oscar about your wall",qP:"Free quote. Send a few photos of the room and Oscar will text you back, usually the same day.",qP2:"Prefer Instagram? DM @elephdesigns.ut",qT:"What are you thinking?",qN:"Name",qPh:"Phone",qC:"City",qW:"When?",w1:"As soon as possible",w2:"In 1 to 3 months",w3:"Just getting ideas",qD:"Room and wall size",qDp:"Living room, wall is about 14 ft wide with a TV and fireplace",qF:"Photos of the wall (optional)",qS:"Send to Oscar",fU:"Custom walls in Utah",crew:"Crew login",cur:"View",need:"Please add your name and phone.",sent:n=>`Thanks ${n}! This is a demo, so nothing was sent yet. Open the Crew login to see it arrive in Oscar's Requests.`,quote:["Small room.","Bold personality.","Unforgettable","transformation."],before:"BEFORE",after:"AFTER"},
-es:{n1:"Lo que hacemos",n2:"Un trabajo por dentro",n3:"Trabajos",n4:"Cotización",h1a:"Paredes a la medida,",h1b:"hechas en Utah",h1c:"por Oscar.",lead:"Paredes de acento, empotrados, paredes con chimenea, limewash y papel tapiz. Oscar diseña cada pared contigo y su equipo la construye en tu casa.",c1:"Cotización gratis",c2:"Mándale texto a Oscar",capt:"Pared de acento esculpida",again:"Ver otra vez",s1:"personas siguen las paredes de Oscar en Instagram, desde la primera tabla hasta el resultado final.",s2:"Ver @elephdesigns.ut →",bH:"Lo que Oscar construye",qc:"Oscar, sobre uno de sus medios baños",jH:"Un trabajo por dentro",jP:"Un medio baño sencillo en Utah, sacado del propio video que Oscar grabó del trabajo.",wH:"Más paredes",wP:"Todos los proyectos están en Instagram →",qH:"Cuéntale a Oscar de tu pared",qP:"Cotización gratis. Manda unas fotos del cuarto y Oscar te contesta por texto, normalmente el mismo día.",qP2:"¿Prefieres Instagram? Escribe a @elephdesigns.ut",qT:"¿Qué tienes en mente?",qN:"Nombre",qPh:"Teléfono",qC:"Ciudad",qW:"¿Cuándo?",w1:"Lo antes posible",w2:"En 1 a 3 meses",w3:"Solo buscando ideas",qD:"Cuarto y tamaño de la pared",qDp:"Sala, la pared mide unos 14 pies con TV y chimenea",qF:"Fotos de la pared (opcional)",qS:"Enviar a Oscar",fU:"Paredes a la medida en Utah",crew:"Acceso del equipo",cur:"Ver",need:"Agrega tu nombre y teléfono, por favor.",sent:n=>`¡Gracias ${n}! Esto es un demo, así que todavía no se envió nada. Abre Acceso del equipo para verla llegar a las Solicitudes de Oscar.`,quote:["Cuarto pequeño.","Personalidad atrevida.","Una transformación","inolvidable."],before:"ANTES",after:"DESPUÉS"}};
+en:{n1:"What we build",n2:"Inside a job",n3:"Work",n4:"Free quote",h1a:"Custom walls,",h1b:"built in Utah",h1c:"by Oscar.",lead:"Accent walls, built-ins, fireplace walls, limewash and wallpaper. Oscar designs every wall with you and his crew builds it in your home.",c1:"Get a free quote",c2:"Text Oscar",capt:"Sculpted accent wall",again:"Play again",s1:"people follow Oscar's walls on Instagram, from first stud to final reveal.",s2:"See @elephdesigns.ut →",bH:"What Oscar builds",qc:"Oscar, on one of his powder rooms",jH:"Inside one job",jP:"A plain powder room in Utah, taken from Oscar's own video of the job.",wH:"More walls",wP:"Every project is on Instagram →",qH:"Tell Oscar about your wall",qP:"Free quote. Send a few photos of the room and Oscar will text you back, usually the same day.",qP2:"Prefer Instagram? DM @elephdesigns.ut",qT:"What are you thinking?",qN:"Name",qPh:"Phone",qC:"City",qW:"When?",w1:"As soon as possible",w2:"In 1 to 3 months",w3:"Just getting ideas",qD:"Room and wall size",qDp:"Living room, wall is about 14 ft wide with a TV and fireplace",qF:"Photos of the wall (optional)",qS:"Send to Oscar",fU:"Custom walls in Utah",fB:"Add photos",fN:"No photos yet",fC:n=>n==1?"1 photo added":n+" photos added",crew:"Crew login",cur:"View",need:"Please add your name and phone.",sent:n=>`Thanks ${n}! This is a demo, so nothing was sent yet. In the live version it goes straight to Oscar's app.`,quote:["Small room.","Bold personality.","Unforgettable","transformation."],before:"BEFORE",after:"AFTER"},
+es:{n1:"Lo que hacemos",n2:"Un trabajo por dentro",n3:"Trabajos",n4:"Cotización",h1a:"Paredes a la medida,",h1b:"hechas en Utah",h1c:"por Oscar.",lead:"Paredes de acento, empotrados, paredes con chimenea, limewash y papel tapiz. Oscar diseña cada pared contigo y su equipo la construye en tu casa.",c1:"Cotización gratis",c2:"Mándale texto a Oscar",capt:"Pared de acento esculpida",again:"Ver otra vez",s1:"personas siguen las paredes de Oscar en Instagram, desde la primera tabla hasta el resultado final.",s2:"Ver @elephdesigns.ut →",bH:"Lo que Oscar construye",qc:"Oscar, sobre uno de sus medios baños",jH:"Un trabajo por dentro",jP:"Un medio baño sencillo en Utah, sacado del propio video que Oscar grabó del trabajo.",wH:"Más paredes",wP:"Todos los proyectos están en Instagram →",qH:"Cuéntale a Oscar de tu pared",qP:"Cotización gratis. Manda unas fotos del cuarto y Oscar te contesta por texto, normalmente el mismo día.",qP2:"¿Prefieres Instagram? Escribe a @elephdesigns.ut",qT:"¿Qué tienes en mente?",qN:"Nombre",qPh:"Teléfono",qC:"Ciudad",qW:"¿Cuándo?",w1:"Lo antes posible",w2:"En 1 a 3 meses",w3:"Solo buscando ideas",qD:"Cuarto y tamaño de la pared",qDp:"Sala, la pared mide unos 14 pies con TV y chimenea",qF:"Fotos de la pared (opcional)",qS:"Enviar a Oscar",fU:"Paredes a la medida en Utah",fB:"Añadir fotos",fN:"Sin fotos todavía",fC:n=>n==1?"1 foto añadida":n+" fotos añadidas",crew:"Acceso del equipo",cur:"Ver",need:"Agrega tu nombre y teléfono, por favor.",sent:n=>`¡Gracias ${n}! Esto es un demo, así que todavía no se envió nada. En la versión real le llega directo a la app de Oscar.`,quote:["Cuarto pequeño.","Personalidad atrevida.","Una transformación","inolvidable."],before:"ANTES",after:"DESPUÉS"}};
 let L="en";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -357,9 +371,10 @@ function setLang(l){L=l;document.documentElement.lang=l;
  document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T[l][e.dataset.ip]);
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
  $("#qtext").innerHTML=T[l].quote.map(q=>`<span>${esc(q)}</span>`).join("");cur.textContent=T[l].cur;
- renderPick();renderStory();renderWork();renderTypes();sizeStory();if(window.__hero)window.__hero();
+ renderPick();renderStory();renderWork();renderTypes();sizeStory();try{ffShow()}catch(e){}if(window.__hero)window.__hero();
  try{localStorage.setItem("eleph-lang",l)}catch(e){}}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const ffIn=document.getElementById("ff"),fNEl=document.getElementById("fN");function ffShow(){const n=ffIn.files.length;fNEl.textContent=n?T[L].fC(n):T[L].fN;fNEl.parentElement.classList.toggle("has",!!n)}ffIn.onchange=ffShow;
 
 /* ---------- form ---------- */
 $("#form").addEventListener("submit",e=>{e.preventDefault();
