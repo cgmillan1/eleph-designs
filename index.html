@@ -4,270 +4,380 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eleph Designs Utah</title>
-<meta name="description" content="Custom accent walls, built-ins, fireplaces and wallpaper in Utah. Text Oscar at 801-735-4184.">
+<meta name="description" content="Custom accent walls, built-ins, fireplace walls, limewash and wallpaper in Utah. Text Oscar at 801-735-4184.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident craftsman, quiet luxury, short sentences, bilingual EN/ES
-   IDEA: the page behaves like a wall being built: studs, panels, slats, light, then the finished room
-   PICTURE: an animated line drawing of a feature wall that assembles itself, then wipes into a real Eleph photo
-   COLOUR and TYPE: charcoal + plaster white + walnut wood accent; Archivo condensed heavy for titles, Archivo for text
-   LAYOUT: dark hero band, proof strip, service cards, pinned build story, filterable gallery, quote form, footer */
-:root{color-scheme:light dark;--bg:light-dark(#ece8e1,#121212);--ink:light-dark(#141414,#efebe4);--mute:light-dark(#5d5850,#a9a39a);--card:light-dark(#f7f4ef,#1b1b1b);--line:light-dark(#d6d0c6,#2c2a27);--char:#121212;--plaster:#efebe4;--wood:#9a643a;--wood2:#c98d59}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: a craftsman talking about his own work, plain and specific, English and Spanish
+   IDEA: a job site, not a brochure: real walls, real frames from Oscar's reels, the wall being built
+   PICTURE: the hero wall that builds itself, a moving strip of his work, one real job told frame by frame
+   COLOUR and TYPE: charcoal, plaster and walnut with paper grain; Archivo at several widths, no accent word in titles
+   LAYOUT: asymmetric sections, a picker instead of equal cards, a pinned horizontal story, a masonry wall of work */
+:root{--char:#121110;--char2:#1b1a18;--plaster:#ece7df;--paper:#f6f2ec;--ink:#151412;--mute:#6a645b;--wood:#9a643a;--wood2:#c98d59;--line:#d8d1c6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--plaster);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-stretch:78%;font-weight:850;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,52px)}
-h3{font-size:22px;font-stretch:85%}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.dark{background:var(--char);color:var(--plaster)}
-.dark .mute{color:#a9a39a}
-.mute{color:var(--mute)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.wood{background:var(--wood);color:#fff}.btn.wood:hover{background:#87542e}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,62px);font-stretch:72%;letter-spacing:-.01em}
+h3{font-size:22px;font-stretch:88%}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,18px)}
+.dark{background:var(--char);color:var(--plaster);position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mute{color:var(--mute)}.dark .mute{color:#aaa399}
 :focus-visible{outline:3px solid var(--wood2);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;font:700 16px Archivo,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wood{background:var(--wood);color:#fff}.btn.wood:hover{background:#86532d}
+.btn.line{color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;background:transparent}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);color:var(--plaster);transition:background .3s}
-nav.solid{background:rgba(18,18,18,.92);backdrop-filter:blur(10px)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:75%;font-size:22px;letter-spacing:.02em}
+nav.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(5vw,18px);color:var(--plaster);transition:transform .35s,background .3s}
+nav.top.solid{background:rgba(18,17,16,.9);backdrop-filter:blur(10px)}
+nav.top.hid{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:70%;font-size:22px;letter-spacing:.03em;white-space:nowrap}
+@media(max-width:420px){.logo{font-size:18px}.logo svg{width:28px;height:28px}}
 .logo svg{width:34px;height:34px}
-.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
-.links a{text-decoration:none;font-weight:600;opacity:.85}.links a:hover{opacity:1}
-.lang{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(239,235,228,.5);overflow:hidden}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;font-size:15px;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--wood2);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after{transform:scaleX(1)}
+.lang{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(236,231,223,.45);overflow:hidden}
 .lang button{all:unset;cursor:pointer;padding:8px 12px;font-weight:700;font-size:13px}
 .lang button[aria-pressed=true]{background:var(--plaster);color:var(--char)}
-@media(max-width:820px){.links{display:none}}
-/* hero: one project as the full background, blue wall becomes a sculpted accent wall in about 5 seconds */
-.hero{position:relative;min-height:100svh;background:var(--char);color:var(--plaster);overflow:hidden;display:flex;align-items:flex-end;padding:110px max(5vw,16px) clamp(36px,8vh,88px)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:50% 40%;transform:scale(1.06)}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.82) 0,rgba(10,10,10,.55) 38%,rgba(10,10,10,0) 70%),linear-gradient(0deg,rgba(10,10,10,.65) 0,rgba(10,10,10,0) 40%),linear-gradient(180deg,rgba(10,10,10,.5) 0,rgba(10,10,10,0) 18%)}
-.hero .copy{position:relative;z-index:2;max-width:640px}
-.hero h1{font-size:clamp(46px,7vw,100px);font-stretch:72%}
-.hero h1 em{font-style:normal;color:var(--wood2)}
-.hero p{font-size:18px;max-width:30em;margin:18px 0 26px;color:#e4dfd7}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .meta{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(36px,8vh,88px);display:flex;gap:8px;align-items:center}
-.tagb{background:rgba(12,12,12,.75);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:7px 12px;border-radius:999px;transition:background .4s}
-.tagb.after{background:var(--wood)}
-.hero .meta span.capt{background:rgba(12,12,12,.75);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px}
-.hero .meta button{background:rgba(12,12,12,.75);color:#fff;border:0;border-radius:999px;min-height:36px;padding:0 14px;font:600 13px Archivo,system-ui,sans-serif;cursor:pointer}
-@media(max-width:760px){.hero{min-height:92svh}.hero .shade{background:linear-gradient(0deg,rgba(10,10,10,.9) 0,rgba(10,10,10,.6) 45%,rgba(10,10,10,.1) 75%),linear-gradient(180deg,rgba(10,10,10,.5) 0,rgba(10,10,10,0) 18%)}.hero .meta{top:72px;bottom:auto;right:16px}.hero .meta span.capt{display:none}.hero p{font-size:16px}}
-/* proof */
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line)}
-.proof div{background:var(--bg);padding:26px max(3vw,16px)}
-.proof b{display:block;font-size:clamp(34px,4vw,48px);font-stretch:75%;font-weight:850;line-height:1}
-@media(max-width:640px){.proof{grid-template-columns:1fr}}
-/* services */
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-.head p{max-width:34em;margin:0}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:900px}
-.svc article{background:var(--card);border-radius:18px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s;box-shadow:0 1px 0 var(--line)}
-.svc article:hover{box-shadow:0 22px 40px -18px rgba(0,0,0,.35)}
-.svc img{aspect-ratio:4/5;object-fit:cover;width:100%}
-.svc div{padding:16px 18px 20px}
-.svc p{margin:6px 0 0;font-size:15px}
-@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.svc{grid-template-columns:1fr}}
-/* build story */
-.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px)}
-.steps{display:flex;flex-direction:column;gap:22vh;padding:8vh 0 20vh}
-.step{opacity:.35;transition:opacity .4s}
-.step.on{opacity:1}
-.step .n{font-weight:800;color:var(--wood2);font-size:14px}
-.step p{font-size:17px;max-width:28em}
-.frame{position:sticky;top:12vh;height:76vh;border-radius:22px;overflow:hidden;background:#1b1b1b}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.2s}
-.frame img.on{opacity:1;transform:scale(1)}
-.bar{position:absolute;left:16px;right:16px;bottom:16px;height:6px;border-radius:9px;background:rgba(255,255,255,.2)}
-.bar i{display:block;height:100%;width:25%;border-radius:9px;background:var(--wood2);transition:width .5s}
-@media(max-width:860px){.story{grid-template-columns:1fr}.frame{top:70px;height:46vh;order:-1}.steps{gap:12vh;padding-top:2vh}}
-/* gallery */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.chips button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{columns:4 240px;column-gap:14px}
-.grid button{all:unset;display:block;cursor:zoom-in;margin-bottom:14px;border-radius:14px;overflow:hidden;break-inside:avoid;position:relative}
-.grid button span{position:absolute;left:10px;bottom:10px;background:rgba(18,18,18,.78);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px}
-.grid img{width:100%;transition:transform .5s}
-.grid button:hover img{transform:scale(1.04)}
-.grid button.hide{display:none}
-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,560px)}
-dialog::backdrop{background:rgba(0,0,0,.85)}
-dialog img{border-radius:14px;max-height:84vh;width:auto;margin:auto}
-dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;font-size:22px;cursor:pointer}
+@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px max(5vw,18px) clamp(40px,8vh,90px);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.06);z-index:-2}
+.hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,11,10,.86) 0,rgba(12,11,10,.55) 42%,rgba(12,11,10,0) 72%),linear-gradient(0deg,rgba(12,11,10,.7) 0,rgba(12,11,10,0) 45%),linear-gradient(180deg,rgba(12,11,10,.55) 0,rgba(12,11,10,0) 20%)}
+.hero .copy{max-width:700px}
+.hero h1{font-size:clamp(50px,7.6vw,112px);font-stretch:66%;letter-spacing:-.015em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero .lead{font-size:19px;max-width:30em;margin:22px 0 28px;color:#e3ddd4;opacity:0;animation:fade .9s .5s forwards}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;opacity:0;animation:fade .9s .7s forwards}
+@keyframes fade{to{opacity:1}}
+.oscar{display:flex;align-items:center;gap:12px;margin-left:8px;text-decoration:none}
+.oscar img{width:48px;height:48px;border-radius:50%;border:2px solid var(--wood2);object-fit:cover}
+.oscar span{font-size:14px;line-height:1.3}.oscar b{display:block;font-size:16px}
+.meta{position:absolute;right:max(5vw,18px);bottom:clamp(40px,8vh,90px);display:flex;gap:8px;align-items:center}
+.pill{background:rgba(12,11,10,.72);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:7px 12px;border-radius:999px;border:0;font-family:inherit;transition:background .4s}
+.pill.after{background:var(--wood)}
+button.pill{cursor:pointer;font-weight:600;font-size:13px;letter-spacing:0;min-height:34px}
+.scrollhint{position:absolute;left:50%;bottom:18px;width:22px;height:36px;border:2px solid rgba(255,255,255,.5);border-radius:12px;transform:translateX(-50%)}
+.scrollhint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:sh 1.8s infinite}
+@keyframes sh{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+@media(max-width:760px){.meta{top:76px;bottom:auto}.meta .capt{display:none}.scrollhint{display:none}.hero .lead{font-size:17px}}
+/* strip */
+.strip{padding:clamp(56px,8vw,100px) 0 clamp(40px,6vw,70px);overflow:hidden}
+.strip .intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.strip .intro p{max-width:30em;font-size:19px}
+.strip .intro p.big{font-size:clamp(64px,10vw,150px);max-width:none;font-weight:850;font-stretch:62%;line-height:.85;letter-spacing:-.02em;color:var(--wood)}
+.big{font-size:clamp(44px,7vw,96px);font-weight:850;font-stretch:62%;line-height:.9;letter-spacing:-.02em}
+.row{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:70s;margin-top:14px}
+.row img{height:clamp(180px,22vw,280px);aspect-ratio:4/5;object-fit:cover;border-radius:10px;flex:none}
+.rows:hover .row{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* picker */
+.pick{padding:clamp(70px,10vw,130px) 0}
+.pick .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.plist{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.plist button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;padding:18px 0;border-bottom:1px solid var(--line)}
+.plist .nm{font-size:clamp(28px,3.4vw,44px);font-weight:800;font-stretch:68%;color:#b7afa3;transition:color .3s}
+.plist .ds{grid-column:1/-1;font-size:16px;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s;opacity:0}
+.plist .ar{font-size:24px;color:var(--wood);opacity:0;transform:translateX(-8px);transition:.3s}
+.plist button[aria-selected=true] .nm{color:var(--ink)}
+.plist button[aria-selected=true] .ds{max-height:120px;opacity:1}
+.plist button[aria-selected=true] .ar{opacity:1;transform:none}
+.plist button:focus-visible{outline:3px solid var(--wood2)}
+.stage{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#d9d2c7}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1);transform:scale(1.12)}
+.stage img.on{clip-path:inset(0 0 0 0);transform:scale(1);z-index:2}
+.stage img.was{clip-path:inset(0 0 0 0);transform:scale(1);z-index:1}
+.stage .cap{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(18,17,16,.8);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px}
+@media(max-width:860px){.pick .grid{grid-template-columns:1fr}.stage{order:-1;aspect-ratio:4/4.4}}
 /* quote */
-.quote{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px)}
-form{background:#1b1b1b;border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.qt{min-height:80vh;display:grid;place-items:center;overflow:hidden;padding:120px max(5vw,18px)}
+.qt img{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover;z-index:-2;will-change:transform}
+.qt::before{content:"";position:absolute;inset:0;background:rgba(12,11,10,.62);z-index:-1}
+.qt blockquote{margin:0;width:min(1100px,100%);text-align:left}
+.qt blockquote p{font-size:clamp(46px,7.2vw,104px);font-weight:850;font-stretch:64%;line-height:.95;letter-spacing:-.015em}
+.qt blockquote p span{display:block;overflow:hidden}
+.qt blockquote p span:nth-child(even){padding-left:clamp(0px,8vw,140px)}
+.qt cite{display:flex;align-items:center;gap:12px;margin-top:28px;font-style:normal;font-weight:600}
+.qt cite img{position:static;width:40px;height:40px;border-radius:50%;border:2px solid var(--wood2);inset:auto}
+/* story */
+.story{position:relative}
+.story .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:96px 0 34px}
+.story .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.track{display:flex;gap:clamp(16px,2vw,28px);align-items:center;padding:28px max(5vw,18px);will-change:transform}
+.frame{flex:none;width:min(34vh*1.1,330px);display:grid;gap:12px}
+.frame .im{aspect-ratio:9/16;max-height:58vh;border-radius:14px;overflow:hidden;position:relative}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(18,17,16,.75);color:#fff}
+.frame .tag.a{background:var(--wood)}
+.frame p{font-size:15px;color:#d8d2c8;max-width:28ch}
+.frame.txt{width:min(420px,80vw)}
+.frame.txt p{font-size:20px;color:#efe9e0;max-width:none}
+.prog{height:3px;background:rgba(255,255,255,.15);margin:0 max(5vw,18px);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--wood2)}
+@media(max-width:860px){.story{height:auto!important}.story .pin{position:relative;height:auto;padding:80px 0 40px}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.frame{scroll-snap-align:start;width:72vw}.frame .im{max-height:none}.prog{display:none}}
+/* work */
+.work{padding:clamp(70px,10vw,130px) 0}
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chips button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #cbc3b7;background:transparent;color:inherit;cursor:pointer;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--plaster);border-color:var(--ink)}
+.mason{columns:4 250px;column-gap:14px}
+.mason button{all:unset;display:block;cursor:zoom-in;margin-bottom:14px;border-radius:12px;overflow:hidden;break-inside:avoid;position:relative}
+.mason img{width:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .4s}
+.mason button:hover img{transform:scale(1.05)}
+.mason button span{position:absolute;left:12px;bottom:12px;background:rgba(18,17,16,.78);color:#fff;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.3s}
+.mason button:hover span,.mason button:focus-visible span{opacity:1;transform:none}
+.mason button.hide{display:none}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,600px)}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{border-radius:14px;max-height:86vh;width:auto;margin:auto}
+dialog .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;font-size:22px;cursor:pointer;background:#fff}
+.cursor{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:var(--wood);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;transform:translate(-50%,-50%) scale(0);transition:transform .25s}
+.cursor.show{transform:translate(-50%,-50%) scale(1)}
+/* contact */
+.contact{padding:clamp(70px,10vw,130px) 0}
+.contact .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px)}
+.me{display:flex;gap:16px;align-items:center;margin:26px 0}
+.me img{width:76px;height:76px;border-radius:50%;border:3px solid var(--wood2);object-fit:cover}
+.tel{display:inline-block;font-size:clamp(38px,5vw,60px);font-weight:850;font-stretch:66%;color:var(--wood2);text-decoration:none;line-height:1}
+.tel:hover{text-decoration:underline;text-underline-offset:6px}
+form{background:var(--char2);border-radius:18px;padding:clamp(20px,3vw,34px);display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .full{grid-column:1/-1}
-input,select,textarea{font:16px Archivo,system-ui,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #34312d;background:#121212;color:var(--plaster)}
-textarea{min-height:96px;resize:vertical}
+input,select,textarea{font:16px Archivo,system-ui,sans-serif;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid #36322d;background:#121110;color:var(--plaster);transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--wood2);outline:0}
+textarea{min-height:100px;resize:vertical}
 .types{display:flex;flex-wrap:wrap;gap:8px}
-.types label{display:inline-flex;align-items:center;gap:8px;background:#121212;border:1.5px solid #34312d;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:600}
+.types label{display:inline-flex;align-items:center;gap:8px;background:#121110;border:1.5px solid #36322d;border-radius:999px;padding:0 15px;min-height:44px;cursor:pointer}
+.types label:has(input:checked){border-color:var(--wood2);background:#2a2018}
 .types input{min-height:0;accent-color:var(--wood2)}
-.ok{display:none;grid-column:1/-1;background:#22301f;color:#d9f0cf;padding:14px 16px;border-radius:12px}
+.ok{display:none;grid-column:1/-1;padding:14px 16px;border-radius:12px}
 .ok.show{display:block}
-.contact{font-size:clamp(30px,4vw,46px);font-weight:850;font-stretch:75%;text-decoration:none;color:var(--wood2);display:inline-block;margin:10px 0}
-@media(max-width:860px){.quote{grid-template-columns:1fr}form{grid-template-columns:1fr}}
-footer{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding:28px max(5vw,16px);border-top:1px solid #2c2a27;font-size:14px}
-footer nav{position:static;padding:0;color:inherit;gap:18px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:860px){.contact .grid{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+footer{padding:34px max(5vw,18px);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;border-top:1px solid #2b2824;font-size:14px}
+footer .fl{display:flex;gap:20px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.hero .lead,.hero .cta{opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav id="nav">
-  <a class="logo" href="#top" aria-label="Eleph Designs home">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#9a643a"/><path d="M11 27V17a9 9 0 0 1 18 0v4a4 4 0 0 1-4 4h-2v6a3 3 0 0 0 3 3" fill="none" stroke="#efebe4" stroke-width="3.2" stroke-linecap="round"/><circle cx="16.5" cy="17.5" r="1.8" fill="#efebe4"/></svg>
-    ELEPH DESIGNS
-  </a>
-  <div class="links">
-    <a href="#work" data-i="nWork">Work</a><a href="#services" data-i="nServ">Services</a><a href="#process" data-i="nProc">Process</a><a href="#quote" data-i="nQuote">Free quote</a>
-  </div>
+<nav class="top" id="nav">
+  <a class="logo" href="#top" aria-label="Eleph Designs home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#9a643a"/><path d="M11 27V17a9 9 0 0 1 18 0v4a4 4 0 0 1-4 4h-2v6a3 3 0 0 0 3 3" fill="none" stroke="#ece7df" stroke-width="3.2" stroke-linecap="round"/><circle cx="16.5" cy="17.5" r="1.8" fill="#ece7df"/></svg>ELEPH DESIGNS</a>
+  <div class="links"><a href="#build" data-i="n1">What we build</a><a href="#job" data-i="n2">Inside a job</a><a href="#work" data-i="n3">Work</a><a href="#contact" data-i="n4">Free quote</a></div>
   <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero dark" id="top">
   <canvas id="cv" width="1122" height="1402" role="img" aria-label="A plain blue two story wall turns into a gray sculpted geometric accent wall"></canvas>
   <div class="shade"></div>
   <div class="copy">
-    <h1 data-i="h1">Walls that <em>make</em> the room.</h1>
-    <p data-i="lead">Custom accent walls, built-ins, fireplaces, limewash and wallpaper, designed and installed across Utah by Oscar and his crew.</p>
+    <h1><span class="ln"><span data-i="h1a">Custom walls,</span></span><span class="ln"><span data-i="h1b">built in Utah</span></span><span class="ln"><span data-i="h1c">by Oscar.</span></span></h1>
+    <p class="lead" data-i="lead">Accent walls, built-ins, fireplace walls, limewash and wallpaper. Oscar designs every wall with you and his crew builds it in your home.</p>
     <div class="cta">
-      <a class="btn wood" href="#quote" data-i="c1">Get a free quote</a>
-      <a class="btn ghost" href="#work" data-i="c2">See the work</a>
+      <a class="btn wood" href="#contact"><span data-i="c1">Get a free quote</span><span class="arr">→</span></a>
+      <a class="oscar" href="sms:8017354184"><img src="img/oscar.jpg" alt="Oscar, owner of Eleph Designs"><span><b data-i="c2">Text Oscar</b>801-735-4184</span></a>
     </div>
   </div>
-  <div class="meta"><span class="tagb" id="tagb">BEFORE</span><span class="capt" data-i="capt">Sculpted accent wall</span><button id="again" data-i="again">Play again</button></div>
+  <div class="meta"><span class="pill" id="tagb">BEFORE</span><span class="pill capt" data-i="capt">Sculpted accent wall</span><button class="pill" id="again" data-i="again">Play again</button></div>
+  <span class="scrollhint" aria-hidden="true"></span>
 </header>
 
-<section class="proof" aria-label="Highlights">
-  <div><b>143K</b><span class="mute" data-i="p1">people follow the work on Instagram</span></div>
-  <div><b>200+</b><span class="mute" data-i="p2">Utah clients served</span></div>
-  <div><b>EN · ES</b><span class="mute" data-i="p3">We talk with you in English or Spanish</span></div>
-</section>
-
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="head"><h2 data-i="sH">What we build</h2><p class="mute" data-i="sP">Every wall is designed for your room, your light and the way you live in it. No templates.</p></div>
-    <div class="svc">
-      <article><img src="img/slat-wall.jpg" alt="Wood slat accent wall"><div><h3 data-i="s1">Accent walls</h3><p class="mute" data-i="s1p">Slat, board and batten, shiplap and geometric panels that give a plain wall a reason to look.</p></div></article>
-      <article><img src="img/arched-built-ins.jpg" alt="Black arched built-in bookshelves"><div><h3 data-i="s2">Built-ins</h3><p class="mute" data-i="s2p">Arched shelving, media walls and cabinets built in place, painted to match.</p></div></article>
-      <article><img src="img/shiplap-fireplace.jpg" alt="Shiplap fireplace wall with wood mantel"><div><h3 data-i="s3">Fireplaces</h3><p class="mute" data-i="s3p">Electric linear fireplaces framed into a full feature wall, with mantels and TV mounts.</p></div></article>
-      <article><img src="img/floral-powder.jpg" alt="Floral wallpaper in a powder room"><div><h3 data-i="s4">Wallpaper</h3><p class="mute" data-i="s4p">Bold patterns hung clean, from powder rooms to full basements.</p></div></article>
-    </div>
+<section class="strip" aria-labelledby="sh">
+  <div class="wrap intro">
+    <p class="big rv" id="sh">143,000</p>
+    <p class="rv d1"><span data-i="s1">people follow Oscar's walls on Instagram, from first stud to final reveal.</span> <a href="https://www.instagram.com/elephdesigns.ut/" data-i="s2">See @elephdesigns.ut →</a></p>
+  </div>
+  <div class="rows" aria-hidden="true">
+    <div class="row" id="r1"></div>
+    <div class="row rev" id="r2"></div>
   </div>
 </section>
 
-<section class="band dark" id="process">
-  <div class="wrap story">
-    <div class="frame" id="frame">
-      <img src="img/fireplace-modern.jpg" alt="Design idea for a modern fireplace wall" class="on">
-      <img src="img/install-dark-wall.jpg" alt="Oscar installing a dark accent wall">
-      <img src="img/geo-wallpaper.jpg" alt="Geometric wallpaper finish detail">
-      <img src="img/built-in-wall.jpg" alt="Finished black built-in wall">
-      <div class="bar"><i id="barI"></i></div>
-    </div>
-    <div class="steps">
-      <h2 data-i="pH">From bare wall to feature wall</h2>
-      <div class="step on" data-k="0"><span class="n">01</span><h3 data-i="p1h">We design it with you</h3><p class="mute" data-i="p1t">Send photos of the room. Oscar comes out, measures and shows you options that fit your space and budget.</p></div>
-      <div class="step" data-k="1"><span class="n">02</span><h3 data-i="p2h">We build it in place</h3><p class="mute" data-i="p2t">Framing, panels, electrical for the TV and fireplace. Most walls are done in a few days.</p></div>
-      <div class="step" data-k="2"><span class="n">03</span><h3 data-i="p3h">We finish every edge</h3><p class="mute" data-i="p3t">Caulk, paint and wallpaper seams checked by hand, so it looks right up close, not just in photos.</p></div>
-      <div class="step" data-k="3"><span class="n">04</span><h3 data-i="p4h">You get the reveal</h3><p class="mute" data-i="p4t">We clean up, walk the wall with you and fix anything on the punch list before we call it done.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="head"><h2 data-i="wH">Recent work</h2><p class="mute"><a href="https://www.instagram.com/elephdesigns.ut/" data-i="wP">See every project on Instagram @elephdesigns.ut</a></p></div>
-    <div class="chips" id="chips">
-      <button data-f="all" aria-pressed="true" data-i="fAll">All</button><button data-f="wall" aria-pressed="false" data-i="fWall">Accent walls</button><button data-f="built" aria-pressed="false" data-i="fBuilt">Built-ins</button><button data-f="fire" aria-pressed="false" data-i="fFire">Fireplaces</button><button data-f="paper" aria-pressed="false" data-i="fPaper">Wallpaper</button>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="band dark" id="quote">
-  <div class="wrap quote">
+<section class="pick" id="build">
+  <div class="wrap grid">
     <div>
-      <h2 data-i="qH">Tell us about your wall</h2>
-      <p class="mute" data-i="qP">Free quote. Oscar usually replies by text the same day.</p>
-      <a class="contact" href="sms:8017354184">801-735-4184</a>
-      <p class="mute" data-i="qP2">Prefer Instagram? DM @elephdesigns.ut</p>
+      <h2 class="rv" data-i="bH">What Oscar builds</h2>
+      <ul class="plist" role="tablist" id="plist"></ul>
     </div>
-    <form id="form" novalidate>
+    <div class="stage rv d2" id="stage"><span class="cap" id="scap"></span></div>
+  </div>
+</section>
+
+<section class="qt dark" aria-label="From Oscar">
+  <img src="img/reel/pr_9-5.jpg" alt="" id="qimg">
+  <blockquote class="rv">
+    <p id="qtext"><span>Small room.</span><span>Bold personality.</span><span>Unforgettable</span><span>transformation.</span></p>
+    <cite><img src="img/oscar.jpg" alt=""><span data-i="qc">Oscar, on one of his powder rooms</span></cite>
+  </blockquote>
+</section>
+
+<section class="story dark grain" id="job">
+  <div class="pin">
+    <div class="wrap head"><h2 data-i="jH">Inside one job</h2><p class="mute" style="max-width:30em" data-i="jP">A plain powder room in Utah, taken from Oscar's own video of the job.</p></div>
+    <div class="track" id="track"></div>
+    <div class="prog"><i id="progI"></i></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head"><h2 class="rv" data-i="wH">More walls</h2><a class="rv d1" href="https://www.instagram.com/elephdesigns.ut/" data-i="wP">Every project is on Instagram →</a></div>
+    <div class="chips" id="chips"></div>
+    <div class="mason" id="mason"></div>
+  </div>
+</section>
+
+<section class="contact dark grain" id="contact">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2 data-i="qH">Tell Oscar about your wall</h2>
+      <div class="me"><img src="img/oscar.jpg" alt="Oscar"><p class="mute" data-i="qP">Free quote. Send a few photos of the room and Oscar will text you back, usually the same day.</p></div>
+      <a class="tel" href="sms:8017354184">801-735-4184</a>
+      <p class="mute" style="margin-top:14px" data-i="qP2">Prefer Instagram? DM @elephdesigns.ut</p>
+    </div>
+    <form id="form" novalidate class="rv d1">
       <div class="full"><span style="font-weight:600;font-size:14px" data-i="qT">What are you thinking?</span>
-        <div class="types" style="margin-top:8px">
-          <label><input type="checkbox" name="t" value="wall"><span data-i="s1">Accent walls</span></label>
-          <label><input type="checkbox" name="t" value="built"><span data-i="s2">Built-ins</span></label>
-          <label><input type="checkbox" name="t" value="fire"><span data-i="s3">Fireplaces</span></label>
-          <label><input type="checkbox" name="t" value="paper"><span data-i="s4">Wallpaper</span></label>
-        </div></div>
+        <div class="types" style="margin-top:8px" id="types"></div></div>
       <label><span data-i="qN">Name</span><input id="fn" required autocomplete="name"></label>
       <label><span data-i="qPh">Phone</span><input id="fp" required type="tel" autocomplete="tel"></label>
       <label><span data-i="qC">City</span><input id="fc" autocomplete="address-level2" placeholder="Lehi, Draper, Orem..."></label>
       <label><span data-i="qW">When?</span><select id="fw"><option data-i="w1">As soon as possible</option><option data-i="w2">In 1 to 3 months</option><option data-i="w3">Just getting ideas</option></select></label>
       <label class="full"><span data-i="qD">Room and wall size</span><textarea id="fd" data-ip="qDp" placeholder="Living room, wall is about 14 ft wide with a TV and fireplace"></textarea></label>
       <label class="full"><span data-i="qF">Photos of the wall (optional)</span><input type="file" accept="image/*" multiple id="ff"></label>
-      <button class="btn wood full" type="submit" style="justify-content:center" data-i="qS">Send to Oscar</button>
+      <button class="btn wood full" type="submit" style="justify-content:center"><span data-i="qS">Send to Oscar</span><span class="arr">→</span></button>
       <p class="ok" id="ok" role="status"></p>
     </form>
   </div>
 </section>
 
 <footer class="dark">
-  <span>© 2026 Eleph Designs · Utah</span>
-  <nav><a href="https://www.instagram.com/elephdesigns.ut/">Instagram</a><a href="sms:8017354184">801-735-4184</a><a href="app.html" data-i="crew">Crew login</a></nav>
+  <a class="logo" href="#top" style="font-size:18px">ELEPH DESIGNS</a>
+  <span class="mute" data-i="fU">Custom walls in Utah</span>
+  <div class="fl"><a href="https://www.instagram.com/elephdesigns.ut/">Instagram</a><a href="sms:8017354184">801-735-4184</a><a href="app.html" data-i="crew">Crew login</a></div>
 </footer>
 
-<dialog id="lb"><img id="lbImg" alt=""><button id="lbX" aria-label="Close">✕</button></dialog>
+<dialog id="lb"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="Close">✕</button></dialog>
+<div class="cursor" id="cur" aria-hidden="true">View</div>
 
 <script>
 {
 const T={
-en:{nWork:"Work",nServ:"Services",nProc:"Process",nQuote:"Free quote",h1:"Walls that <em>make</em> the room.",lead:"Custom accent walls, built-ins, fireplaces, limewash and wallpaper, designed and installed across Utah by Oscar and his crew.",c1:"Get a free quote",c2:"See the work",capt:"Sculpted accent wall",again:"Play again",p1:"people follow the work on Instagram",p2:"Utah clients served",p3:"We talk with you in English or Spanish",sH:"What we build",sP:"Every wall is designed for your room, your light and the way you live in it. No templates.",s1:"Accent walls",s1p:"Slat, board and batten, shiplap and geometric panels that give a plain wall a reason to look.",s2:"Built-ins",s2p:"Arched shelving, media walls and cabinets built in place, painted to match.",s3:"Fireplaces",s3p:"Electric linear fireplaces framed into a full feature wall, with mantels and TV mounts.",s4:"Wallpaper",s4p:"Bold patterns hung clean, from powder rooms to full basements.",pH:"From bare wall to feature wall",p1h:"We design it with you",p1t:"Send photos of the room. Oscar comes out, measures and shows you options that fit your space and budget.",p2h:"We build it in place",p2t:"Framing, panels, electrical for the TV and fireplace. Most walls are done in a few days.",p3h:"We finish every edge",p3t:"Caulk, paint and wallpaper seams checked by hand, so it looks right up close, not just in photos.",p4h:"You get the reveal",p4t:"We clean up, walk the wall with you and fix anything on the punch list before we call it done.",wH:"Recent work",wP:"See every project on Instagram @elephdesigns.ut",fAll:"All",fWall:"Accent walls",fBuilt:"Built-ins",fFire:"Fireplaces",fPaper:"Wallpaper",qH:"Tell us about your wall",qP:"Free quote. Oscar usually replies by text the same day.",qP2:"Prefer Instagram? DM @elephdesigns.ut",qT:"What are you thinking?",qN:"Name",qPh:"Phone",qC:"City",qW:"When?",w1:"As soon as possible",w2:"In 1 to 3 months",w3:"Just getting ideas",qD:"Room and wall size",qDp:"Living room, wall is about 14 ft wide with a TV and fireplace",qF:"Photos of the wall (optional)",qS:"Send to Oscar",crew:"Crew login",need:"Please add your name and phone.",sent:n=>`Thanks ${n}! This is a demo, so nothing was sent yet. Open the Crew login to see it arrive in Oscar's Requests.`},
-es:{nWork:"Trabajos",nServ:"Servicios",nProc:"Proceso",nQuote:"Cotización",h1:"Paredes que <em>transforman</em> el cuarto.",lead:"Paredes de acento, empotrados, chimeneas, limewash y papel tapiz a la medida, diseñados e instalados en todo Utah por Oscar y su equipo.",c1:"Cotización gratis",c2:"Ver trabajos",capt:"Pared de acento esculpida",again:"Ver otra vez",p1:"personas siguen el trabajo en Instagram",p2:"clientes en Utah",p3:"Te atendemos en inglés o español",sH:"Lo que construimos",sP:"Cada pared se diseña para tu cuarto, tu luz y tu forma de vivir. Nada de plantillas.",s1:"Paredes de acento",s1p:"Listones, board and batten, shiplap y paneles geométricos que le dan vida a una pared simple.",s2:"Empotrados",s2p:"Repisas con arcos, paredes para TV y gabinetes hechos en sitio, pintados a juego.",s3:"Chimeneas",s3p:"Chimeneas eléctricas lineales dentro de una pared completa, con repisa y montaje de TV.",s4:"Papel tapiz",s4p:"Diseños atrevidos bien instalados, desde medios baños hasta sótanos completos.",pH:"De pared vacía a pared de diseño",p1h:"La diseñamos contigo",p1t:"Mándanos fotos del cuarto. Oscar va, mide y te enseña opciones para tu espacio y presupuesto.",p2h:"La construimos en tu casa",p2t:"Estructura, paneles y electricidad para la TV y la chimenea. La mayoría queda lista en pocos días.",p3h:"Cuidamos cada detalle",p3t:"Sellador, pintura y uniones del papel revisadas a mano, para que se vea bien de cerca, no solo en fotos.",p4h:"Te entregamos el resultado",p4t:"Limpiamos, revisamos la pared contigo y arreglamos cualquier detalle antes de terminar.",wH:"Trabajos recientes",wP:"Mira todos los proyectos en Instagram @elephdesigns.ut",fAll:"Todos",fWall:"Paredes de acento",fBuilt:"Empotrados",fFire:"Chimeneas",fPaper:"Papel tapiz",qH:"Cuéntanos de tu pared",qP:"Cotización gratis. Oscar normalmente responde por texto el mismo día.",qP2:"¿Prefieres Instagram? Escríbenos a @elephdesigns.ut",qT:"¿Qué tienes en mente?",qN:"Nombre",qPh:"Teléfono",qC:"Ciudad",qW:"¿Cuándo?",w1:"Lo antes posible",w2:"En 1 a 3 meses",w3:"Solo buscando ideas",qD:"Cuarto y tamaño de la pared",qDp:"Sala, la pared mide unos 14 pies con TV y chimenea",qF:"Fotos de la pared (opcional)",qS:"Enviar a Oscar",crew:"Acceso del equipo",need:"Agrega tu nombre y teléfono, por favor.",sent:n=>`¡Gracias ${n}! Esto es un demo, así que todavía no se envió nada. Abre Acceso del equipo para verla llegar a las Solicitudes de Oscar.`}};
+en:{n1:"What we build",n2:"Inside a job",n3:"Work",n4:"Free quote",h1a:"Custom walls,",h1b:"built in Utah",h1c:"by Oscar.",lead:"Accent walls, built-ins, fireplace walls, limewash and wallpaper. Oscar designs every wall with you and his crew builds it in your home.",c1:"Get a free quote",c2:"Text Oscar",capt:"Sculpted accent wall",again:"Play again",s1:"people follow Oscar's walls on Instagram, from first stud to final reveal.",s2:"See @elephdesigns.ut →",bH:"What Oscar builds",qc:"Oscar, on one of his powder rooms",jH:"Inside one job",jP:"A plain powder room in Utah, taken from Oscar's own video of the job.",wH:"More walls",wP:"Every project is on Instagram →",qH:"Tell Oscar about your wall",qP:"Free quote. Send a few photos of the room and Oscar will text you back, usually the same day.",qP2:"Prefer Instagram? DM @elephdesigns.ut",qT:"What are you thinking?",qN:"Name",qPh:"Phone",qC:"City",qW:"When?",w1:"As soon as possible",w2:"In 1 to 3 months",w3:"Just getting ideas",qD:"Room and wall size",qDp:"Living room, wall is about 14 ft wide with a TV and fireplace",qF:"Photos of the wall (optional)",qS:"Send to Oscar",fU:"Custom walls in Utah",crew:"Crew login",cur:"View",need:"Please add your name and phone.",sent:n=>`Thanks ${n}! This is a demo, so nothing was sent yet. Open the Crew login to see it arrive in Oscar's Requests.`,quote:["Small room.","Bold personality.","Unforgettable","transformation."],before:"BEFORE",after:"AFTER"},
+es:{n1:"Lo que hacemos",n2:"Un trabajo por dentro",n3:"Trabajos",n4:"Cotización",h1a:"Paredes a la medida,",h1b:"hechas en Utah",h1c:"por Oscar.",lead:"Paredes de acento, empotrados, paredes con chimenea, limewash y papel tapiz. Oscar diseña cada pared contigo y su equipo la construye en tu casa.",c1:"Cotización gratis",c2:"Mándale texto a Oscar",capt:"Pared de acento esculpida",again:"Ver otra vez",s1:"personas siguen las paredes de Oscar en Instagram, desde la primera tabla hasta el resultado final.",s2:"Ver @elephdesigns.ut →",bH:"Lo que Oscar construye",qc:"Oscar, sobre uno de sus medios baños",jH:"Un trabajo por dentro",jP:"Un medio baño sencillo en Utah, sacado del propio video que Oscar grabó del trabajo.",wH:"Más paredes",wP:"Todos los proyectos están en Instagram →",qH:"Cuéntale a Oscar de tu pared",qP:"Cotización gratis. Manda unas fotos del cuarto y Oscar te contesta por texto, normalmente el mismo día.",qP2:"¿Prefieres Instagram? Escribe a @elephdesigns.ut",qT:"¿Qué tienes en mente?",qN:"Nombre",qPh:"Teléfono",qC:"Ciudad",qW:"¿Cuándo?",w1:"Lo antes posible",w2:"En 1 a 3 meses",w3:"Solo buscando ideas",qD:"Cuarto y tamaño de la pared",qDp:"Sala, la pared mide unos 14 pies con TV y chimenea",qF:"Fotos de la pared (opcional)",qS:"Enviar a Oscar",fU:"Paredes a la medida en Utah",crew:"Acceso del equipo",cur:"Ver",need:"Agrega tu nombre y teléfono, por favor.",sent:n=>`¡Gracias ${n}! Esto es un demo, así que todavía no se envió nada. Abre Acceso del equipo para verla llegar a las Solicitudes de Oscar.`,quote:["Cuarto pequeño.","Personalidad atrevida.","Una transformación","inolvidable."],before:"ANTES",after:"DESPUÉS"}};
 let L="en";
+const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function setLang(l){L=l;document.documentElement.lang=l;
-  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(typeof v==="string")e.innerHTML=v});
-  document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T[l][e.dataset.ip]);
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-  try{localStorage.setItem("eleph-lang",l)}catch(e){}if(window.__hero)window.__hero()}
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-try{const s=localStorage.getItem("eleph-lang");if(s)setLang(s)}catch(e){}
-
-/* nav */
-const nav=document.getElementById("nav");
-addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
-
-/* hero: blue wall, painted gray, then the sculpted pattern comes in panel by panel (about 5.4s) */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cv=document.getElementById("cv"),cx=cv.getContext("2d"),tagb=document.getElementById("tagb");
+
+/* ---------- data (all real Eleph Designs work) ---------- */
+const BUILD=[
+ {k:"wall",n:["Accent walls","Paredes de acento"],d:["Slats, geometric panels, board and batten and shiplap that give a plain wall a reason to look at it.","Listones, paneles geométricos, board and batten y shiplap que le dan vida a una pared simple."],img:"slat-wall",c:["Wood slat wall","Pared de listones"]},
+ {k:"built",n:["Built-ins","Empotrados"],d:["Arched shelving, media walls and cabinets built in place and painted to match the room.","Repisas con arcos, paredes para TV y gabinetes hechos en sitio y pintados a juego."],img:"arched-built-ins",c:["Arched built-ins","Empotrados con arcos"]},
+ {k:"fire",n:["Fireplace walls","Paredes con chimenea"],d:["Linear electric fireplaces framed into a full wall, with floating shelves, mantels and the TV mounted clean.","Chimeneas eléctricas lineales dentro de una pared completa, con repisas flotantes, repisa de madera y la TV bien montada."],img:"tv-wall-shelves",c:["Media wall with fireplace","Pared de TV con chimenea"]},
+ {k:"lime",n:["Limewash","Limewash"],d:["Hand-applied limewash over new panel molding, for a soft stone look you can only get by hand.","Limewash aplicado a mano sobre moldura nueva, con un acabado suave tipo piedra que solo se logra a mano."],img:"reel/lw_24-2",c:["Limewash living room","Sala con limewash"]},
+ {k:"paper",n:["Wallpaper","Papel tapiz"],d:["Bold patterns hung clean, from powder rooms with black wainscoting to whole basement walls.","Diseños atrevidos bien instalados, desde medios baños con wainscoting negro hasta sótanos completos."],img:"floral-powder",c:["Floral powder room","Medio baño floral"]}];
+const STORY=[
+ {img:"reel/pr_1-4",t:"b",c:["Before: gray walls and a builder-grade vanity.","Antes: paredes grises y un lavabo básico."]},
+ {img:"reel/pr_10-7",c:["Black wainscoting and crown molding go up first.","Primero se instala el wainscoting negro y la moldura de corona."]},
+ {img:"reel/pr_15-3",c:["The ceiling goes black and the colorful wallpaper is hung above the panels.","El techo se pinta negro y el papel tapiz de colores se pone arriba de los paneles."]},
+ {img:"reel/pr_18-7",c:["Gold sconces and a uniquely shaped mirror finish it.","Lámparas doradas y un espejo de forma única lo terminan."]},
+ {img:"reel/pr_22-1",t:"a",c:["After: small room, bold personality.","Después: cuarto pequeño, personalidad atrevida."]}];
+const WORK=[["tv-wall-shelves","fire",["Media wall and fireplace","Pared de TV y chimenea"]],["slat-wall","wall",["Slat accent wall","Pared de listones"]],["arched-built-ins","built",["Arched built-ins","Empotrados con arcos"]],["floral-powder","paper",["Floral powder room","Medio baño floral"]],["reel/lw_12-8","lime",["Limewash panels","Paneles con limewash"]],["fireplace-modern","fire",["Modern fireplace wall","Pared moderna con chimenea"]],["built-in-wall","built",["Full built-in wall","Pared empotrada completa"]],["geo-wallpaper","paper",["Geometric wallpaper","Papel tapiz geométrico"]],["reel/lw_27-9","lime",["Limewash living room","Sala con limewash"]],["home-office","wall",["Home office upgrade","Oficina renovada"]],["shiplap-fireplace","fire",["Shiplap fireplace","Chimenea con shiplap"]],["basement-wallpaper","paper",["Basement kitchenette","Cocineta del sótano"]],["install-dark-wall","wall",["Dark accent wall","Pared de acento oscura"]],["powder-texture","wall",["Textured powder room","Medio baño con textura"]]];
+const FIL=[["all",["All","Todos"]],...BUILD.map(b=>[b.k,b.n])];
+const li=()=>L==="es"?1:0, src=f=>"img/"+f+".jpg";
+
+/* ---------- strip ---------- */
+const s1=["tv-wall-shelves","reel/pr_22-1","slat-wall","reel/lw_27-9","arched-built-ins","geo-wallpaper","fireplace-modern","reel/pr_18-7"],s2=["floral-powder","built-in-wall","reel/lw_12-8","shiplap-fireplace","home-office","reel/lw_10-3","basement-wallpaper","install-dark-wall"];
+const fill=(el,a)=>{el.innerHTML=[...a,...a].map(f=>`<img src="${src(f)}" alt="" loading="lazy">`).join("")};
+fill($("#r1"),s1);fill($("#r2"),s2);
+
+/* ---------- picker ---------- */
+let pi=0;
+const stage=$("#stage");stage.insertAdjacentHTML("afterbegin",BUILD.map((b,i)=>`<img src="${src(b.img)}" alt="" ${i?'loading="lazy"':''} class="${i?"":"on"}">`).join(""));
+function renderPick(){$("#plist").innerHTML=BUILD.map((b,i)=>`<li><button role="tab" aria-selected="${i===pi}" data-p="${i}"><span class="nm">${esc(b.n[li()])}</span><span class="ar">→</span><span class="ds">${esc(b.d[li()])}</span></button></li>`).join("");$("#scap").textContent=BUILD[pi].c[li()]}
+function setPick(i){if(i===pi)return;const ims=stage.querySelectorAll("img");ims.forEach(x=>x.classList.remove("was"));ims[pi].classList.replace("on","was");ims[i].classList.add("on");pi=i;renderPick()}
+$("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)setPick(+b.dataset.p)});
+$("#plist").addEventListener("mouseover",e=>{const b=e.target.closest("[data-p]");if(b&&matchMedia("(hover:hover)").matches)setPick(+b.dataset.p)});
+
+/* ---------- story ---------- */
+function renderStory(){$("#track").innerHTML=`<div class="frame txt"><p>${esc(L==="es"?"Así se ve un trabajo de Oscar de principio a fin. Desliza para ver cada paso.":"This is what one of Oscar's jobs looks like from start to finish. Keep scrolling to see each step.")}</p></div>`+STORY.map(s=>`<figure class="frame" style="margin:0"><div class="im"><img src="${src(s.img)}" alt="" loading="lazy">${s.t?`<span class="tag ${s.t==="a"?"a":""}">${s.t==="a"?T[L].after:T[L].before}</span>`:""}</div><p>${esc(s.c[li()])}</p></figure>`).join("")}
+const story=$("#job"),track=$("#track"),progI=$("#progI");
+function sizeStory(){if(innerWidth<=860){story.style.height="";return}const extra=Math.max(0,track.scrollWidth-innerWidth);story.style.height=(innerHeight+extra)+"px";onScroll()}
+
+/* ---------- work ---------- */
+let wf="all";
+function renderWork(){$("#chips").innerHTML=FIL.map(([k,n])=>`<button data-f="${k}" aria-pressed="${wf===k}">${esc(n[li()])}</button>`).join("");
+ $("#mason").innerHTML=WORK.map(([f,c,n])=>`<button data-c="${c}" data-src="${src(f)}" aria-label="${esc(n[li()])}" class="rv ${wf!=="all"&&wf!==c?"hide":""}"><img src="${src(f)}" alt="${esc(n[li()])}" loading="lazy"><span>${esc(n[li()])}</span></button>`).join("");observe()}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;wf=b.dataset.f;renderWork()});
+const lb=$("#lb");
+$("#mason").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#lbImg").src=b.dataset.src;$("#lbImg").alt=b.getAttribute("aria-label");lb.showModal()});
+$("#lbX").onclick=()=>lb.close();lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+const cur=$("#cur");
+if(matchMedia("(pointer:fine)").matches&&!reduce){
+ addEventListener("pointermove",e=>{cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";cur.classList.toggle("show",!!e.target.closest(".mason button"))},{passive:true});
+ $("#mason").style.cursor="none";}
+
+/* ---------- types ---------- */
+function renderTypes(){$("#types").innerHTML=BUILD.map(b=>`<label><input type="checkbox" name="t" value="${b.k}"><span>${esc(b.n[li()])}</span></label>`).join("")}
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+function observe(){document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el))}
+
+/* ---------- scroll: nav, parallax, story ---------- */
+const nav=$("#nav"),qimg=$("#qimg");let lastY=0;
+function onScroll(){const y=scrollY;nav.classList.toggle("solid",y>40);nav.classList.toggle("hid",y>lastY&&y>innerHeight*.8);lastY=y;
+ if(!reduce){const r=qimg.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)qimg.style.transform=`translateY(${(r.top/innerHeight)*-12}%)`}
+ if(innerWidth>860){const r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot)),extra=Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translateX(${-p*extra}px)`;progI.style.width=(p*100)+"%"}}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",sizeStory);
+
+/* ---------- language ---------- */
+function setLang(l){L=l;document.documentElement.lang=l;
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(typeof v==="string")e.textContent=v});
+ document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T[l][e.dataset.ip]);
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ $("#qtext").innerHTML=T[l].quote.map(q=>`<span>${esc(q)}</span>`).join("");cur.textContent=T[l].cur;
+ renderPick();renderStory();renderWork();renderTypes();sizeStory();if(window.__hero)window.__hero();
+ try{localStorage.setItem("eleph-lang",l)}catch(e){}}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- form ---------- */
+$("#form").addEventListener("submit",e=>{e.preventDefault();
+ const n=$("#fn").value.trim(),p=$("#fp").value.trim(),ok=$("#ok"),bad=!n||!p;
+ ok.textContent=bad?T[L].need:T[L].sent(n);ok.classList.add("show");ok.style.background=bad?"#3a2320":"#22301f";ok.style.color=bad?"#f3d6cf":"#d9f0cf";
+ if(!bad){try{const a=JSON.parse(localStorage.getItem("eleph-leads")||"[]");a.push({id:"w"+Date.now(),name:n,phone:p,city:$("#fc").value.trim(),types:[...document.querySelectorAll("input[name=t]:checked")].map(x=>x.value),when:$("#fw").selectedOptions[0].textContent,desc:$("#fd").value.trim(),at:new Date().toISOString()});localStorage.setItem("eleph-leads",JSON.stringify(a.slice(-10)))}catch(_){}}});
+
+/* ---------- hero: blue wall, painted gray, then the sculpted pattern comes in panel by panel (about 5.4s) ---------- */
+const cv=$("#cv"),cx=cv.getContext("2d"),tagb=$("#tagb");
 const CW=1122,CH=1402,load=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src="img/hero/"+n+".jpg"});
 const ease=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const COLS=12,ROWS=15,tw=CW/COLS,th=CH/ROWS,tiles=[];
 for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const d=((c/COLS)*.45+(r/ROWS)*.55+Math.random()*.1)/1.1;tiles.push({c,r,d})}
 const off=document.createElement("canvas");off.width=CW;off.height=CH;const ox=off.getContext("2d");
 let imgs=null,t0=0,raf=0;
-function setTag(after){tagb.textContent=after?(L==="es"?"DESPUÉS":"AFTER"):(L==="es"?"ANTES":"BEFORE");tagb.classList.toggle("after",after)}
+function setTag(after){tagb.textContent=after?T[L].after:T[L].before;tagb.classList.toggle("after",after)}
 function frame(now){const t=(now-t0)/1000,[bf,gr,af]=imgs;
   cx.globalAlpha=1;cx.drawImage(bf,0,0,CW,CH);
-  /* 0.5 to 1.7s: gray paint rolls down the wall with a soft edge */
   const p=ease((t-.35)/1.05);
   if(p>0){ox.clearRect(0,0,CW,CH);ox.globalCompositeOperation="source-over";ox.drawImage(gr,0,0,CW,CH);ox.globalCompositeOperation="destination-in";
     const y=p*(CH+260)-130,g=ox.createLinearGradient(0,y-130,0,y+130);g.addColorStop(0,"#000");g.addColorStop(1,"rgba(0,0,0,0)");ox.fillStyle=g;ox.fillRect(0,0,CW,CH);cx.drawImage(off,0,0)}
-  /* 1.25 to 4.5s: pattern arrives panel by panel, from the top left corner down */
   for(const k of tiles){const a=ease((t-1.25-k.d*2.4)/.8);if(a<=0)continue;cx.globalAlpha=a;
     const x=k.c*tw,y=k.r*th;cx.drawImage(af,x*af.width/CW,y*af.height/CH,tw*af.width/CW+1,th*af.height/CH+1,x,y,tw+1,th+1)}
-  /* 4.6 to 5.4s: clean final frame and a soft light sweep */
   const f=ease((t-4.5)/.5);if(f>0){cx.globalAlpha=f;cx.drawImage(af,0,0,CW,CH)}
   const s=(t-4.6)/.8;if(s>0&&s<1){cx.globalAlpha=1;const sx=-300+s*(CW+600),g=cx.createLinearGradient(sx-160,0,sx+160,CH*.4);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,.16)");g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.fillRect(0,0,CW,CH)}
   cx.globalAlpha=1;
@@ -278,35 +388,12 @@ function play(){if(!imgs)return;cancelAnimationFrame(raf);
   if(reduce){cx.drawImage(imgs[2],0,0,CW,CH);setTag(true);return}
   t0=performance.now();raf=requestAnimationFrame(frame)}
 Promise.all([load("before"),load("grey"),load("after")]).then(r=>{imgs=r;cx.drawImage(r[0],0,0,CW,CH);
-  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(play,250)}},{threshold:.2});io.observe(cv)});
-document.getElementById("again").onclick=play;window.__frameAt=t=>{cancelAnimationFrame(raf);t0=0;frame(t*1000);cancelAnimationFrame(raf)};
+  const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();setTimeout(play,250)}},{threshold:.2});o.observe(cv)});
+$("#again").onclick=play;window.__frameAt=t=>{cancelAnimationFrame(raf);t0=0;frame(t*1000);cancelAnimationFrame(raf)};
 window.__hero=()=>setTag(tagb.classList.contains("after"));
-/* services tilt */
-document.querySelectorAll(".svc article").forEach(a=>{
-  a.addEventListener("pointermove",e=>{if(reduce)return;const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
-  a.addEventListener("pointerleave",()=>a.style.transform="")});
 
-/* build story */
-const frames=[...document.querySelectorAll("#frame img")],steps=[...document.querySelectorAll(".step")],barI=document.getElementById("barI");
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const k=+e.target.dataset.k;
-  steps.forEach(s=>s.classList.toggle("on",s===e.target));frames.forEach((f,i)=>f.classList.toggle("on",i===k));barI.style.width=((k+1)*25)+"%"}),{rootMargin:"-45% 0px -45% 0px"});
-steps.forEach(s=>io.observe(s));
-
-/* gallery */
-const W=[["tv-wall-shelves","fire","Media wall + fireplace"],["slat-wall","wall","Slat accent wall"],["arched-built-ins","built","Arched built-ins"],["floral-powder","paper","Floral powder room"],["fireplace-modern","fire","Modern fireplace wall"],["built-in-wall","built","Full built-in wall"],["geo-wallpaper","paper","Geometric wallpaper"],["home-office","wall","Home office upgrade"],["shiplap-fireplace","fire","Shiplap fireplace"],["basement-wallpaper","paper","Basement kitchenette"],["install-dark-wall","wall","Dark accent wall"],["powder-texture","wall","Textured powder room"]];
-const grid=document.getElementById("grid");
-grid.innerHTML=W.map(([f,c,t])=>`<button data-c="${c}" data-src="img/${f}.jpg" aria-label="${esc(t)}"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></button>`).join("");
-document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  grid.querySelectorAll("button").forEach(g=>g.classList.toggle("hide",b.dataset.f!=="all"&&g.dataset.c!==b.dataset.f))});
-const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg");
-grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lbImg.src=b.dataset.src;lbImg.alt=b.getAttribute("aria-label");lb.showModal()});
-document.getElementById("lbX").onclick=()=>lb.close();lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
-
-/* form */
-document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();
-  const n=document.getElementById("fn").value.trim(),p=document.getElementById("fp").value.trim(),ok=document.getElementById("ok");
-  ok.textContent=(!n||!p)?T[L].need:T[L].sent(n);if(n&&p){try{const a=JSON.parse(localStorage.getItem("eleph-leads")||"[]");a.push({id:"w"+Date.now(),name:n,phone:p,city:document.getElementById("fc").value.trim(),types:[...document.querySelectorAll("input[name=t]:checked")].map(x=>x.value),when:document.getElementById("fw").selectedOptions[0].textContent,desc:document.getElementById("fd").value.trim(),at:new Date().toISOString()});localStorage.setItem("eleph-leads",JSON.stringify(a.slice(-10)))}catch(e){}}ok.classList.add("show");ok.style.background=(!n||!p)?"#3a2320":"#22301f"});
+let saved=null;try{saved=localStorage.getItem("eleph-lang")}catch(e){}
+setLang(saved||"en");observe();addEventListener("load",sizeStory);
 }
 </script>
 </body>
