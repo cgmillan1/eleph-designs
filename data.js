@@ -40,3 +40,24 @@ function syncApprovals(){const a=approvals();for(const id in a){const q=QUOTES[i
 /* sub payouts: done and paid by job id */
 const PAID={11:{at:dd(-8),how:"Zelle"},12:{at:dd(-13),how:"Check"}};
 
+/* ---------- money: expenses, client payments, 1099 (sample) ---------- */
+const UT_TAX=.0725; /* sample combined rate shown on material receipts */
+const XC={materials:["Materials","Materiales"],rental:["Equipment rental","Renta de equipo"],dump:["Dump and haul off","Basura y retiro"],fuel:["Gas and mileage","Gasolina y millas"],tools:["Tools","Herramienta"],other:["Other","Otros"]};
+const X=(id,job,day,cat,vendor,amt,rc)=>({id,job,date:dd(day),cat,vendor,amt,tax:cat==="materials"?Math.round(amt*UT_TAX/(1+UT_TAX)*100)/100:0,rc:rc===undefined?true:rc});
+let EXPENSES=[
+ X(1,1,-3,"materials","Home Depot, Lehi",612.40),X(2,1,-2,"materials","Lowe's, American Fork",498.15),X(3,1,-2,"materials","Fireplace insert, Amazon",339.45,false),
+ X(4,2,-1,"materials","Home Depot, Draper",1490.20),X(5,2,-1,"materials","Sherwin-Williams, Draper",310.80),
+ X(6,3,0,"materials","Wallpaper order",520.00),X(7,3,0,"materials","Home Depot, South Jordan",260.35),
+ X(8,4,-1,"materials","Home Depot, Saratoga Springs",188.60,false),X(9,5,-1,"materials","Lowe's, Riverton",540.10),
+ X(10,6,0,"materials","Sherwin-Williams, Lehi",402.75),X(11,7,-3,"materials","Home Depot, Orem",1180.40),X(12,7,-2,"dump","Dumpster, 10 yd",385.00),
+ X(13,11,-12,"materials","Home Depot, Lehi",410.00),X(14,12,-19,"materials","Rockler and Home Depot",3150.00),X(15,12,-17,"rental","Sunbelt Rentals, scaffold",240.00),
+ X(16,null,-5,"fuel","Gas, trucks",212.30,false),X(17,null,-9,"tools","Brad nailer and blades",389.00)];
+let CPAY=[ /* client payments received */
+ {job:1,date:dd(-6),amt:4900,how:"Check"},{job:2,date:dd(-3),amt:7250,how:"Zelle"},{job:3,date:dd(-1),amt:1825,how:"Card"},{job:4,date:dd(-2),amt:1450,how:"Zelle"},
+ {job:5,date:dd(-2),amt:1600,how:"Check"},{job:6,date:dd(-1),amt:2400,how:"Zelle"},{job:7,date:dd(-4),amt:3450,how:"Check"},{job:10,date:dd(-5),amt:2100,how:"Card"},
+ {job:11,date:dd(-12),amt:2700,how:"Zelle"},{job:12,date:dd(-20),amt:6900,how:"Check"},{job:12,date:dd(-14),amt:6900,how:"Check"}];
+/* sub payments earlier in 2026 (before the jobs in this demo) and W-9 on file */
+const YTD_SUB={luis:31500,andres:14200,kevin:18900,marco:1150};
+const W9={luis:true,andres:true,kevin:false,marco:false};
+/* months before December for the chart: collected and all costs */
+const PAST=[["Jul",18400,11900],["Aug",22100,14650],["Sep",19800,12300],["Oct",26500,16880],["Nov",31200,19240]];
