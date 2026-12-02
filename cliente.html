@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu proyecto · Eleph Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Oscar writing to his client, warm and clear
+   IDEA: the job folder Oscar would hand the homeowner, opened on their phone
+   PICTURE: the latest photo of their wall, large, with how far along it is
+   COLOUR and TYPE: Eleph charcoal, plaster and walnut; Archivo
+   LAYOUT: one column, phone first; progress, steps, photos, quote, contact */
+:root{--char:#121110;--plaster:#ece7df;--card:#fbf9f6;--ink:#151412;--mute:#6a645b;--line:#ddd6cb;--wood:#9a643a;--wood2:#c98d59;--ok:#2f8a4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plaster);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.05;font-stretch:76%}
+img{display:block;max-width:100%}
+.top{background:var(--char);color:var(--plaster);padding:14px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.logo{display:flex;gap:9px;align-items:center;font-weight:900;font-stretch:70%;font-size:19px;letter-spacing:.03em}
+.lang{margin-left:auto;display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(236,231,223,.45);overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:7px 11px;font-weight:700;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--plaster);color:var(--char)}
+main{max-width:720px;margin:0 auto;padding:0 0 60px;display:grid;gap:16px}
+.hero{position:relative;height:min(62vh,620px);overflow:hidden;background:#222}
+.hero img{width:100%;height:100%;object-fit:cover;animation:zoom 8s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
+.hero .ov{position:absolute;inset:auto 0 0;padding:70px 18px 18px;background:linear-gradient(0deg,rgba(12,11,10,.85),rgba(12,11,10,0));color:#fff}
+.hero h1{font-size:clamp(30px,7vw,44px)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 14px;display:grid;gap:12px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mute{color:var(--mute)}.small{font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:0}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;margin-top:1px}
+.steps li.d .dot{background:var(--ok);border-color:var(--ok)}
+.steps li.d span:nth-child(2){color:var(--mute)}
+.steps li.nx .dot{border-color:var(--wood);box-shadow:0 0 0 4px color-mix(in srgb,var(--wood) 20%,transparent)}
+.steps li.nx span:nth-child(2){font-weight:700}
+.steps time{font-size:13px;color:var(--mute);white-space:nowrap}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.gal figure{margin:0;flex:none;width:62%;scroll-snap-align:start}
+.gal img{aspect-ratio:4/5;object-fit:cover;border-radius:12px;width:100%}
+.gal figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;padding-left:12px}
+tfoot td{border:0;font-weight:800;font-size:19px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.chip.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.chip.wait{background:color-mix(in srgb,var(--wood) 16%,transparent);color:#7a4b27}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input[type=text]{min-height:50px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:16px Archivo,system-ui,sans-serif;background:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.chk input{width:22px;height:22px;accent-color:var(--wood);margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:0;font:700 16px Archivo,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--wood);color:#fff;width:100%}
+.btn.dk{background:var(--char)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.who{display:flex;gap:12px;align-items:center}
+.who img{width:52px;height:52px;border-radius:50%;border:2px solid var(--wood2);object-fit:cover}
+.note{font-size:13px;color:var(--mute);text-align:center;padding:0 18px}
+:focus-visible{outline:3px solid var(--wood2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#9a643a"/><path d="M11 27V17a9 9 0 0 1 18 0v4a4 4 0 0 1-4 4h-2v6a3 3 0 0 0 3 3" fill="none" stroke="#ece7df" stroke-width="3.2" stroke-linecap="round"/><circle cx="16.5" cy="17.5" r="1.8" fill="#ece7df"/></svg>ELEPH DESIGNS</span>
+<div class="lang" role="group" aria-label="Language"><button data-l="es">ES</button><button data-l="en">EN</button></div></header>
+<main id="m"></main>
+<script src="data.js?v=3"></script>
+<script>
+{
+let L="es";try{const s=localStorage.getItem("eleph-lang");if(s)L=s}catch(e){}
+const T=(en,es)=>L==="es"?es:en,li=()=>L==="es"?1:0;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.round(n||0).toLocaleString("en-US");
+const fdate=s=>s?new Date(s+"T12:00:00").toLocaleDateString(L==="es"?"es-MX":"en-US",{weekday:"short",month:"short",day:"numeric"}):"";
+const IMG=f=>"img/"+f+".jpg";
+const id=+new URLSearchParams(location.search).get("p")||1,j=JOBS.find(x=>x.id===id);
+function render(){
+ document.documentElement.lang=L;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ const m=document.getElementById("m");
+ if(!j){m.innerHTML=`<section class="sec" style="margin-top:20px"><h2>${T("We could not find this project","No encontramos este proyecto")}</h2><p>${T("Text Oscar at 801-735-4184 and he will send you the right link.","Mándale texto a Oscar al 801-735-4184 y te manda el link correcto.")}</p></section>`;return}
+ syncApprovals();
+ const p=Math.round(j.steps.filter(s=>s.d).length/j.steps.length*100),nx=j.steps.find(s=>!s.d),last=j.ph[j.ph.length-1],sub=SUBS.find(s=>s.id===j.sub),q=QUOTES[j.id];
+ const status=j.st==="done"?T("Finished","Terminado"):j.day===0?T("Starts ","Empieza el ")+fdate(j.start):T("In progress","En obra");
+ m.innerHTML=`<div class="hero"><img src="${IMG(last.src)}" alt=""><div class="ov"><span class="small">${T("Hi","Hola")} ${esc(j.cl)} · ${esc(status)}</span><h1>${esc(j.w[li()])}</h1><span class="small">${esc([j.addr,j.city].filter(Boolean).join(", "))}</span></div></div>
+ <section class="sec"><div class="row"><h2>${p}% ${T("done","listo")}</h2><span class="small mute">${T("Finish date","Fecha de entrega")}: <b>${fdate(j.due)}</b></span></div><div class="bar"><i id="bi" style="width:0"></i></div>
+ ${nx?`<p style="margin:0">${T("Next","Siguiente")}: <b>${esc(nx[L])}</b>${nx.due?` · ${fdate(nx.due)}`:""}</p>`:`<p style="margin:0"><b>${T("All steps are done. Oscar will walk the wall with you.","Todos los pasos están listos. Oscar revisará la pared contigo.")}</b></p>`}
+ ${sub?`<div class="who"><img src="img/oscar.jpg" alt=""><div><b>${T("Your team","Tu equipo")}</b><br><span class="small mute">Oscar · ${esc(sub.n.split(" ")[0])}, ${esc(sub.tr[li()].toLowerCase())}</span></div></div>`:""}</section>
+ <section class="sec"><h2>${T("Steps","Pasos")}</h2><ol class="steps">${j.steps.map(s=>`<li class="${s.d?"d":s===nx?"nx":""}"><span class="dot">${s.d?"✓":""}</span><span>${esc(s[L])}</span><time>${s.due?fdate(s.due):""}</time></li>`).join("")}</ol></section>
+ <section class="sec"><div class="row"><h2>${T("Photos","Fotos")}</h2><span class="small mute">${j.ph.length}</span></div><div class="gal">${j.ph.slice().reverse().map(x=>`<figure><img src="${IMG(x.src)}" alt="" loading="lazy"><figcaption>${esc(x.cap[li()]||"")}</figcaption></figure>`).join("")}</div></section>
+ ${q&&q.st!=="draft"?quoteHtml(q):""}
+ <section class="sec"><h2>${T("Questions?","¿Preguntas?")}</h2><p style="margin:0" class="mute">${T("Text Oscar any time. He answers fast.","Mándale texto a Oscar cuando quieras. Contesta rápido.")}</p><a class="btn dk" href="sms:8017354184">${T("Text Oscar","Mandar texto a Oscar")} · 801-735-4184</a></section>
+ <p class="note">${T("Sample project for the demo. Prices, sub payments and internal notes never appear on this page.","Proyecto de ejemplo para el demo. Los costos internos, pagos a subs y notas del equipo nunca aparecen en esta página.")}</p>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=document.getElementById("bi");if(b)b.style.width=p+"%"}));
+ const f=document.getElementById("qa");if(f){const nm=f.querySelector("#nm"),ck=f.querySelector("#ck"),bt=f.querySelector("button");const chk=()=>bt.disabled=!(nm.value.trim().length>2&&ck.checked);nm.oninput=chk;ck.onchange=chk;
+  f.onsubmit=e=>{e.preventDefault();const a=approvals();a[j.id]={name:nm.value.trim(),at:new Date().toISOString()};try{localStorage.setItem("eleph-approvals",JSON.stringify(a))}catch(_){}q.st="approved";q.by=nm.value.trim();q.at=new Date().toISOString().slice(0,10);render();document.getElementById("qsec").scrollIntoView({behavior:"smooth"})}}}
+function quoteHtml(q){const ok=q.st==="approved";
+ return`<section class="sec" id="qsec"><div class="row"><h2>${T("Your quote","Tu cotización")} ${esc(q.n)}</h2><span class="chip ${ok?"ok":"wait"}">${ok?T("Approved","Aprobada"):T("Waiting for you","Esperando tu aprobación")}</span></div>
+ <table><tbody>${q.lines.map(l=>`<tr><td>${esc(l.d[li()])}${l.q>1?` <span class="mute">× ${l.q}</span>`:""}</td><td class="n">${money(l.q*l.p)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td class="n">${money(qTotal(q))}</td></tr></tfoot></table>
+ ${ok?`<p style="margin:0">✓ ${T("Approved by","Aprobada por")} <b>${esc(q.by)}</b> · ${fdate(q.at)}</p>`:`<form id="qa" style="display:grid;gap:12px"><label>${T("Your full name","Tu nombre completo")}<input type="text" id="nm" autocomplete="name"></label><label class="chk"><input type="checkbox" id="ck"><span>${T("I approve this quote and the work described above.","Apruebo esta cotización y el trabajo descrito arriba.")}</span></label><button class="btn" disabled>${T("Approve quote","Aprobar cotización")}</button></form>`}</section>`}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("eleph-lang",L)}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>

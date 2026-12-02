@@ -201,3 +201,4 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .screen .msgs{min-height:100%}
 @media(max-width:760px){.note,.me span{display:none}.tb{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,.tools,.toast,.modal,.lb{display:none!important}body{background:#fff}main{padding:0}.card,.kpi{break-inside:avoid;border-color:#ccc}.alrow{border-color:#ddd}}
