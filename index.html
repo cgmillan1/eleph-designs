@@ -44,38 +44,20 @@ nav.solid{background:rgba(18,18,18,.92);backdrop-filter:blur(10px)}
 .lang button{all:unset;cursor:pointer;padding:8px 12px;font-weight:700;font-size:13px}
 .lang button[aria-pressed=true]{background:var(--plaster);color:var(--char)}
 @media(max-width:820px){.links{display:none}}
-/* hero: three wall panels cutting fast between before, process and after, like Oscar's reels */
-.hero{position:relative;height:100svh;min-height:560px;background:#0c0c0c;color:var(--plaster);overflow:hidden}
-.panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#0c0c0c}
-.pn{position:relative;overflow:hidden;background:#1a1a1a}
-.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,clip-path}
-.pn img.on{opacity:1;z-index:2}
-.pn img.prev{opacity:1;z-index:1}
-.pn img.punch{animation:punch .9s cubic-bezier(.2,.8,.2,1) both}
-.pn img.wipe{animation:wipe .45s cubic-bezier(.7,0,.2,1) both,drift 1.4s linear both}
-.pn img.wipeup{animation:wipeup .45s cubic-bezier(.7,0,.2,1) both,drift 1.4s linear both}
-.pn img.zoom{animation:zoom .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes punch{from{transform:scale(1.14)}to{transform:scale(1.02)}}
-@keyframes zoom{from{transform:scale(1);filter:brightness(1.6)}to{transform:scale(1.06);filter:none}}
-@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
-@keyframes wipeup{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1.02)}}
-.flash{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none}
-.flash.go{animation:fl .22s ease-out}
-@keyframes fl{from{opacity:.55}to{opacity:0}}
-.ba{position:absolute;top:84px;left:12px;z-index:4;background:rgba(12,12,12,.72);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 10px;border-radius:999px;transition:opacity .2s}
-.ba.after{background:var(--wood)}
-.shade{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.85) 100%),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 60%);pointer-events:none}
-.copy{position:absolute;z-index:6;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,6vh,64px);display:flex;justify-content:space-between;align-items:end;gap:24px}
-.copy>div{flex:1 1 auto}.now{flex:0 0 auto}
-.hero h1{font-size:clamp(46px,7vw,100px);font-stretch:72%;max-width:9.5em}
+/* hero: one project, blue wall becomes a sculpted accent wall in about 5 seconds */
+.hero{background:var(--char);color:var(--plaster);min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:96px max(5vw,16px) 48px}
+.hero h1{font-size:clamp(46px,6.6vw,96px);font-stretch:72%}
 .hero h1 em{font-style:normal;color:var(--wood2)}
-.hero p{font-size:18px;max-width:30em;margin:14px 0 22px;color:#e4dfd7}
+.hero p{font-size:18px;max-width:30em;margin:18px 0 26px;color:#cfc9c0}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.now{font-size:14px;color:#e4dfd7;text-align:right;max-width:16em}
-.now b{display:block;font-size:13px;color:var(--wood2)}
-@media(max-width:760px){.panels{grid-template-columns:1fr}.pn:nth-child(n+2){display:none}.now{display:none}.hero p{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.pn img{animation:none!important}}
+.card{position:relative;justify-self:end;width:min(100%,calc((100svh - 150px)*.8));aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#1b1b1b;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 60%}
+.card .tagb{position:absolute;left:14px;top:14px;background:rgba(12,12,12,.75);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 12px;border-radius:999px;transition:background .4s}
+.card .tagb.after{background:var(--wood)}
+.card .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .cap span{background:rgba(12,12,12,.75);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:10px}
+.card button{background:rgba(12,12,12,.75);color:#fff;border:0;border-radius:999px;min-height:36px;padding:0 14px;font:600 13px Archivo,system-ui,sans-serif;cursor:pointer}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-top:88px}.card{justify-self:stretch;width:100%}}
 /* proof */
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line)}
 .proof div{background:var(--bg);padding:26px max(3vw,16px)}
@@ -151,19 +133,19 @@ footer nav{position:static;padding:0;color:inherit;gap:18px}
 </nav>
 
 <header class="hero" id="top">
-  <div class="panels" id="panels" aria-hidden="true"></div>
-  <div class="shade"></div>
-  <div class="copy">
-    <div>
-      <h1 data-i="h1">Walls that <em>make</em> the room.</h1>
-      <p data-i="lead">Custom accent walls, built-ins, fireplaces, limewash and wallpaper, designed and installed across Utah by Oscar and his crew.</p>
-      <div class="cta">
-        <a class="btn wood" href="#quote" data-i="c1">Get a free quote</a>
-        <a class="btn ghost" href="#work" data-i="c2">See the work</a>
-      </div>
+  <div>
+    <h1 data-i="h1">Walls that <em>make</em> the room.</h1>
+    <p data-i="lead">Custom accent walls, built-ins, fireplaces, limewash and wallpaper, designed and installed across Utah by Oscar and his crew.</p>
+    <div class="cta">
+      <a class="btn wood" href="#quote" data-i="c1">Get a free quote</a>
+      <a class="btn ghost" href="#work" data-i="c2">See the work</a>
     </div>
-    <p class="now" id="now"></p>
   </div>
+  <figure class="card" id="card" style="margin:0">
+    <canvas id="cv" width="900" height="1125" role="img" aria-label="A plain blue two story wall turns into a gray sculpted geometric accent wall"></canvas>
+    <span class="tagb" id="tagb">BEFORE</span>
+    <figcaption class="cap"><span data-i="capt">Sculpted accent wall</span><button id="again" data-i="again">Play again</button></figcaption>
+  </figure>
 </header>
 
 <section class="proof" aria-label="Highlights">
@@ -251,8 +233,8 @@ footer nav{position:static;padding:0;color:inherit;gap:18px}
 <script>
 {
 const T={
-en:{nWork:"Work",nServ:"Services",nProc:"Process",nQuote:"Free quote",h1:"Walls that <em>make</em> the room.",lead:"Custom accent walls, built-ins, fireplaces, limewash and wallpaper, designed and installed across Utah by Oscar and his crew.",c1:"Get a free quote",c2:"See the work",p1:"people follow the work on Instagram",p2:"Utah clients served",p3:"We talk with you in English or Spanish",sH:"What we build",sP:"Every wall is designed for your room, your light and the way you live in it. No templates.",s1:"Accent walls",s1p:"Slat, board and batten, shiplap and geometric panels that give a plain wall a reason to look.",s2:"Built-ins",s2p:"Arched shelving, media walls and cabinets built in place, painted to match.",s3:"Fireplaces",s3p:"Electric linear fireplaces framed into a full feature wall, with mantels and TV mounts.",s4:"Wallpaper",s4p:"Bold patterns hung clean, from powder rooms to full basements.",pH:"From bare wall to feature wall",p1h:"We design it with you",p1t:"Send photos of the room. Oscar comes out, measures and shows you options that fit your space and budget.",p2h:"We build it in place",p2t:"Framing, panels, electrical for the TV and fireplace. Most walls are done in a few days.",p3h:"We finish every edge",p3t:"Caulk, paint and wallpaper seams checked by hand, so it looks right up close, not just in photos.",p4h:"You get the reveal",p4t:"We clean up, walk the wall with you and fix anything on the punch list before we call it done.",wH:"Recent work",wP:"See every project on Instagram @elephdesigns.ut",fAll:"All",fWall:"Accent walls",fBuilt:"Built-ins",fFire:"Fireplaces",fPaper:"Wallpaper",qH:"Tell us about your wall",qP:"Free quote. Oscar usually replies by text the same day.",qP2:"Prefer Instagram? DM @elephdesigns.ut",qT:"What are you thinking?",qN:"Name",qPh:"Phone",qC:"City",qW:"When?",w1:"As soon as possible",w2:"In 1 to 3 months",w3:"Just getting ideas",qD:"Room and wall size",qDp:"Living room, wall is about 14 ft wide with a TV and fireplace",qF:"Photos of the wall (optional)",qS:"Send to Oscar",crew:"Crew login",need:"Please add your name and phone.",sent:n=>`Thanks ${n}! This is a demo, so nothing was sent yet. On the live site this goes straight to Oscar's app and phone.`},
-es:{nWork:"Trabajos",nServ:"Servicios",nProc:"Proceso",nQuote:"Cotización",h1:"Paredes que <em>transforman</em> el cuarto.",lead:"Paredes de acento, empotrados, chimeneas, limewash y papel tapiz a la medida, diseñados e instalados en todo Utah por Oscar y su equipo.",c1:"Cotización gratis",c2:"Ver trabajos",p1:"personas siguen el trabajo en Instagram",p2:"clientes en Utah",p3:"Te atendemos en inglés o español",sH:"Lo que construimos",sP:"Cada pared se diseña para tu cuarto, tu luz y tu forma de vivir. Nada de plantillas.",s1:"Paredes de acento",s1p:"Listones, board and batten, shiplap y paneles geométricos que le dan vida a una pared simple.",s2:"Empotrados",s2p:"Repisas con arcos, paredes para TV y gabinetes hechos en sitio, pintados a juego.",s3:"Chimeneas",s3p:"Chimeneas eléctricas lineales dentro de una pared completa, con repisa y montaje de TV.",s4:"Papel tapiz",s4p:"Diseños atrevidos bien instalados, desde medios baños hasta sótanos completos.",pH:"De pared vacía a pared de diseño",p1h:"La diseñamos contigo",p1t:"Mándanos fotos del cuarto. Oscar va, mide y te enseña opciones para tu espacio y presupuesto.",p2h:"La construimos en tu casa",p2t:"Estructura, paneles y electricidad para la TV y la chimenea. La mayoría queda lista en pocos días.",p3h:"Cuidamos cada detalle",p3t:"Sellador, pintura y uniones del papel revisadas a mano, para que se vea bien de cerca, no solo en fotos.",p4h:"Te entregamos el resultado",p4t:"Limpiamos, revisamos la pared contigo y arreglamos cualquier detalle antes de terminar.",wH:"Trabajos recientes",wP:"Mira todos los proyectos en Instagram @elephdesigns.ut",fAll:"Todos",fWall:"Paredes de acento",fBuilt:"Empotrados",fFire:"Chimeneas",fPaper:"Papel tapiz",qH:"Cuéntanos de tu pared",qP:"Cotización gratis. Oscar normalmente responde por texto el mismo día.",qP2:"¿Prefieres Instagram? Escríbenos a @elephdesigns.ut",qT:"¿Qué tienes en mente?",qN:"Nombre",qPh:"Teléfono",qC:"Ciudad",qW:"¿Cuándo?",w1:"Lo antes posible",w2:"En 1 a 3 meses",w3:"Solo buscando ideas",qD:"Cuarto y tamaño de la pared",qDp:"Sala, la pared mide unos 14 pies con TV y chimenea",qF:"Fotos de la pared (opcional)",qS:"Enviar a Oscar",crew:"Acceso del equipo",need:"Agrega tu nombre y teléfono, por favor.",sent:n=>`¡Gracias ${n}! Esto es un demo, así que todavía no se envió nada. En la página real esto le llega directo a la app y al teléfono de Oscar.`}};
+en:{nWork:"Work",nServ:"Services",nProc:"Process",nQuote:"Free quote",h1:"Walls that <em>make</em> the room.",lead:"Custom accent walls, built-ins, fireplaces, limewash and wallpaper, designed and installed across Utah by Oscar and his crew.",c1:"Get a free quote",c2:"See the work",capt:"Sculpted accent wall",again:"Play again",p1:"people follow the work on Instagram",p2:"Utah clients served",p3:"We talk with you in English or Spanish",sH:"What we build",sP:"Every wall is designed for your room, your light and the way you live in it. No templates.",s1:"Accent walls",s1p:"Slat, board and batten, shiplap and geometric panels that give a plain wall a reason to look.",s2:"Built-ins",s2p:"Arched shelving, media walls and cabinets built in place, painted to match.",s3:"Fireplaces",s3p:"Electric linear fireplaces framed into a full feature wall, with mantels and TV mounts.",s4:"Wallpaper",s4p:"Bold patterns hung clean, from powder rooms to full basements.",pH:"From bare wall to feature wall",p1h:"We design it with you",p1t:"Send photos of the room. Oscar comes out, measures and shows you options that fit your space and budget.",p2h:"We build it in place",p2t:"Framing, panels, electrical for the TV and fireplace. Most walls are done in a few days.",p3h:"We finish every edge",p3t:"Caulk, paint and wallpaper seams checked by hand, so it looks right up close, not just in photos.",p4h:"You get the reveal",p4t:"We clean up, walk the wall with you and fix anything on the punch list before we call it done.",wH:"Recent work",wP:"See every project on Instagram @elephdesigns.ut",fAll:"All",fWall:"Accent walls",fBuilt:"Built-ins",fFire:"Fireplaces",fPaper:"Wallpaper",qH:"Tell us about your wall",qP:"Free quote. Oscar usually replies by text the same day.",qP2:"Prefer Instagram? DM @elephdesigns.ut",qT:"What are you thinking?",qN:"Name",qPh:"Phone",qC:"City",qW:"When?",w1:"As soon as possible",w2:"In 1 to 3 months",w3:"Just getting ideas",qD:"Room and wall size",qDp:"Living room, wall is about 14 ft wide with a TV and fireplace",qF:"Photos of the wall (optional)",qS:"Send to Oscar",crew:"Crew login",need:"Please add your name and phone.",sent:n=>`Thanks ${n}! This is a demo, so nothing was sent yet. On the live site this goes straight to Oscar's app and phone.`},
+es:{nWork:"Trabajos",nServ:"Servicios",nProc:"Proceso",nQuote:"Cotización",h1:"Paredes que <em>transforman</em> el cuarto.",lead:"Paredes de acento, empotrados, chimeneas, limewash y papel tapiz a la medida, diseñados e instalados en todo Utah por Oscar y su equipo.",c1:"Cotización gratis",c2:"Ver trabajos",capt:"Pared de acento esculpida",again:"Ver otra vez",p1:"personas siguen el trabajo en Instagram",p2:"clientes en Utah",p3:"Te atendemos en inglés o español",sH:"Lo que construimos",sP:"Cada pared se diseña para tu cuarto, tu luz y tu forma de vivir. Nada de plantillas.",s1:"Paredes de acento",s1p:"Listones, board and batten, shiplap y paneles geométricos que le dan vida a una pared simple.",s2:"Empotrados",s2p:"Repisas con arcos, paredes para TV y gabinetes hechos en sitio, pintados a juego.",s3:"Chimeneas",s3p:"Chimeneas eléctricas lineales dentro de una pared completa, con repisa y montaje de TV.",s4:"Papel tapiz",s4p:"Diseños atrevidos bien instalados, desde medios baños hasta sótanos completos.",pH:"De pared vacía a pared de diseño",p1h:"La diseñamos contigo",p1t:"Mándanos fotos del cuarto. Oscar va, mide y te enseña opciones para tu espacio y presupuesto.",p2h:"La construimos en tu casa",p2t:"Estructura, paneles y electricidad para la TV y la chimenea. La mayoría queda lista en pocos días.",p3h:"Cuidamos cada detalle",p3t:"Sellador, pintura y uniones del papel revisadas a mano, para que se vea bien de cerca, no solo en fotos.",p4h:"Te entregamos el resultado",p4t:"Limpiamos, revisamos la pared contigo y arreglamos cualquier detalle antes de terminar.",wH:"Trabajos recientes",wP:"Mira todos los proyectos en Instagram @elephdesigns.ut",fAll:"Todos",fWall:"Paredes de acento",fBuilt:"Empotrados",fFire:"Chimeneas",fPaper:"Papel tapiz",qH:"Cuéntanos de tu pared",qP:"Cotización gratis. Oscar normalmente responde por texto el mismo día.",qP2:"¿Prefieres Instagram? Escríbenos a @elephdesigns.ut",qT:"¿Qué tienes en mente?",qN:"Nombre",qPh:"Teléfono",qC:"Ciudad",qW:"¿Cuándo?",w1:"Lo antes posible",w2:"En 1 a 3 meses",w3:"Solo buscando ideas",qD:"Cuarto y tamaño de la pared",qDp:"Sala, la pared mide unos 14 pies con TV y chimenea",qF:"Fotos de la pared (opcional)",qS:"Enviar a Oscar",crew:"Acceso del equipo",need:"Agrega tu nombre y teléfono, por favor.",sent:n=>`¡Gracias ${n}! Esto es un demo, así que todavía no se envió nada. En la página real esto le llega directo a la app y al teléfono de Oscar.`}};
 let L="en";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setLang(l){L=l;document.documentElement.lang=l;
@@ -267,32 +249,39 @@ try{const s=localStorage.getItem("eleph-lang");if(s)setLang(s)}catch(e){}
 const nav=document.getElementById("nav");
 addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
 
-/* hero panels: fast cuts like the reels */
+/* hero: blue wall, painted gray, then the sculpted pattern comes in panel by panel (about 5.4s) */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const B="img/reel/";
-const STORIES=[
- {n:["Powder room","Medio baño"],d:["Wallpaper, black wainscoting and ceiling","Papel tapiz, wainscoting y techo negro"],f:[["pr_1-4","b"],["pr_4-9","a"],["pr_9-5"],["pr_18-7"],["pr_10-7"],["pr_22-1"]]},
- {n:["Limewash wall","Pared de limewash"],d:["Hand-applied limewash over new panel molding","Limewash a mano sobre moldura nueva"],f:[["lw_1-5","b"],["lw_4"],["lw_10-3"],["lw_12-8","a"],["lw_24-2"],["lw_27-9"]]},
- {n:["Feature walls","Paredes de diseño"],d:["Slats, built-ins and fireplaces","Listones, empotrados y chimeneas"],f:[["../install-dark-wall"],["../slat-wall","a"],["../arched-built-ins"],["../shiplap-fireplace"],["../built-in-wall"],["../home-office"]]}];
-const FX=["punch","wipe","zoom","wipeup"];
-const panelsEl=document.getElementById("panels"),nowEl=document.getElementById("now");
-const P=STORIES.map((s,pi)=>{const el=document.createElement("div");el.className="pn";
-  el.innerHTML=s.f.map(([f],i)=>`<img ${i?'data-src':'src'}="${B}${f}.jpg" alt="" ${i?'':'fetchpriority="high"'} decoding="async">`).join("")+'<div class="flash"></div><span class="ba" hidden></span>';
-  panelsEl.append(el);return{el,s,i:0,imgs:[...el.querySelectorAll("img")],fl:el.querySelector(".flash"),ba:el.querySelector(".ba")}});
-P.forEach(p=>{p.imgs[0].classList.add("on");tagBA(p)});
-function tagBA(p){const k=p.s.f[p.i][1];p.ba.hidden=!k;if(k){p.ba.textContent=L==="es"?(k==="b"?"ANTES":"DESPUÉS"):(k==="b"?"BEFORE":"AFTER");p.ba.className="ba"+(k==="a"?" after":"")}}
-function cap(pi){const s=STORIES[pi],li=L==="es"?1:0;nowEl.innerHTML=`<b>${esc(s.n[li])}</b>${esc(s.d[li])}`}
-addEventListener("load",()=>P.forEach(p=>p.imgs.forEach(im=>{if(im.dataset.src){im.src=im.dataset.src}})));
-let tick=0,run=true;
-function step(){if(!run||reduce)return;
-  const pi=tick%3,p=P[pi];if(window.innerWidth<=760&&pi!==0){tick++;return}
-  const nx=(p.i+1)%p.imgs.length,im=p.imgs[nx];if(!im.complete||!im.naturalWidth){if(!im.src)im.src=im.dataset.src;tick++;return}
-  p.imgs.forEach(x=>x.classList.remove("prev"));p.imgs[p.i].classList.replace("on","prev");
-  im.classList.remove(...FX);void im.offsetWidth;im.classList.add("on",FX[(tick>>1)%FX.length]);
-  if(p.s.f[nx][1]==="a"){p.fl.classList.remove("go");void p.fl.offsetWidth;p.fl.classList.add("go")}
-  p.i=nx;setTimeout(()=>{tagBA(p);cap(pi)},260);tick++}
-cap(0);window.__hero=()=>{P.forEach(tagBA);cap(0)};
-if(!reduce){setInterval(step,360);new IntersectionObserver(e=>run=e[0].isIntersecting).observe(document.getElementById("top"))}
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),tagb=document.getElementById("tagb");
+const CW=900,CH=1125,load=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src="img/hero/"+n+".jpg"});
+const ease=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const COLS=12,ROWS=15,tw=CW/COLS,th=CH/ROWS,tiles=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const d=((c/COLS)*.45+(r/ROWS)*.55+Math.random()*.1)/1.1;tiles.push({c,r,d})}
+const off=document.createElement("canvas");off.width=CW;off.height=CH;const ox=off.getContext("2d");
+let imgs=null,t0=0,raf=0;
+function setTag(after){tagb.textContent=after?(L==="es"?"DESPUÉS":"AFTER"):(L==="es"?"ANTES":"BEFORE");tagb.classList.toggle("after",after)}
+function frame(now){const t=(now-t0)/1000,[bf,gr,af]=imgs;
+  cx.globalAlpha=1;cx.drawImage(bf,0,0,CW,CH);
+  /* 0.5 to 1.7s: gray paint rolls down the wall with a soft edge */
+  const p=ease((t-.35)/1.05);
+  if(p>0){ox.clearRect(0,0,CW,CH);ox.globalCompositeOperation="source-over";ox.drawImage(gr,0,0,CW,CH);ox.globalCompositeOperation="destination-in";
+    const y=p*(CH+260)-130,g=ox.createLinearGradient(0,y-130,0,y+130);g.addColorStop(0,"#000");g.addColorStop(1,"rgba(0,0,0,0)");ox.fillStyle=g;ox.fillRect(0,0,CW,CH);cx.drawImage(off,0,0)}
+  /* 1.25 to 4.5s: pattern arrives panel by panel, from the top left corner down */
+  for(const k of tiles){const a=ease((t-1.25-k.d*2.4)/.8);if(a<=0)continue;cx.globalAlpha=a;
+    const x=k.c*tw,y=k.r*th;cx.drawImage(af,x*af.width/CW,y*af.height/CH,tw*af.width/CW+1,th*af.height/CH+1,x,y,tw+1,th+1)}
+  /* 4.6 to 5.4s: clean final frame and a soft light sweep */
+  const f=ease((t-4.5)/.5);if(f>0){cx.globalAlpha=f;cx.drawImage(af,0,0,CW,CH)}
+  const s=(t-4.6)/.8;if(s>0&&s<1){cx.globalAlpha=1;const sx=-300+s*(CW+600),g=cx.createLinearGradient(sx-160,0,sx+160,CH*.4);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,.16)");g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.fillRect(0,0,CW,CH)}
+  cx.globalAlpha=1;
+  cv.style.transform=`scale(${1.06-.06*ease(Math.min(t/5.4,1))})`;
+  setTag(t>3);
+  if(t<5.5)raf=requestAnimationFrame(frame)}
+function play(){if(!imgs)return;cancelAnimationFrame(raf);
+  if(reduce){cx.drawImage(imgs[2],0,0,CW,CH);setTag(true);return}
+  t0=performance.now();raf=requestAnimationFrame(frame)}
+Promise.all([load("before"),load("grey"),load("after")]).then(r=>{imgs=r;cx.drawImage(r[0],0,0,CW,CH);
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(play,250)}},{threshold:.4});io.observe(cv)});
+document.getElementById("again").onclick=play;window.__frameAt=t=>{cancelAnimationFrame(raf);t0=0;frame(t*1000);cancelAnimationFrame(raf)};
+window.__hero=()=>setTag(tagb.classList.contains("after"));
 /* services tilt */
 document.querySelectorAll(".svc article").forEach(a=>{
   a.addEventListener("pointermove",e=>{if(reduce)return;const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
