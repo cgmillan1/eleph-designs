@@ -3,290 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eleph Crew App</title>
+<meta name="robots" content="noindex">
+<title>Eleph Crew</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
-<style>
-/* VOICE: a shipped field-service product, calm and direct, bilingual for a Spanish speaking crew
-   IDEA: a job board on the shop wall: every subcontractor is a column, every wall is a card with its progress and last photo
-   PICTURE: the owner's crew board and the subcontractor's phone screen, both live and connected
-   COLOUR and TYPE: same Eleph charcoal, plaster and walnut; green, amber and red only for job health; Archivo
-   LAYOUT: top bar with role switch; owner = sidebar + views + job drawer; sub = centered phone */
-:root{color-scheme:light dark;--bg:light-dark(#ece8e1,#121212);--card:light-dark(#fbf9f6,#1c1b1a);--ink:light-dark(#141414,#efebe4);--mute:light-dark(#625c53,#a39d94);--line:light-dark(#dcd6cc,#2e2c29);--wood:#9a643a;--ok:#2f8a4e;--warn:#c47a12;--bad:#c0392b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-stretch:80%;font-weight:800;line-height:1.1}
-h1{font-size:30px}h2{font-size:20px}h3{font-size:16px}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid #c98d59;outline-offset:2px}
-.mute{color:var(--mute)}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(3vw,14px);background:#121212;color:#efebe4}
-.logo{display:flex;gap:9px;align-items:center;font-weight:900;font-stretch:75%;font-size:19px;text-decoration:none;color:inherit}
-.seg{display:flex;background:#232220;border-radius:999px;padding:3px}
-.seg button{border:0;background:transparent;color:#cfc9c0;border-radius:999px;padding:0 14px;min-height:38px;font-weight:700;font-size:14px}
-.seg button[aria-pressed=true]{background:#efebe4;color:#121212}
-.sp{margin-left:auto}
-.note{font-size:12px;color:#a39d94}
-/* owner */
-.owner{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 58px)}
-.side{background:var(--card);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
-.side button{border:0;background:transparent;text-align:left;padding:0 14px;min-height:44px;border-radius:10px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
-.side button[aria-current=true]{background:var(--ink);color:var(--bg)}
-.side .cnt{background:var(--bad);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
-main{padding:24px max(3vw,16px);display:grid;gap:22px;align-content:start}
-.bar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-.btn{border:0;border-radius:999px;min-height:42px;padding:0 18px;font-weight:700;background:var(--wood);color:#fff}
-.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.kpi b{display:block;font-size:34px;font-stretch:75%;font-weight:850;line-height:1}
-.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
-.att{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:transparent;text-align:left;width:100%}
-.att:hover{border-color:var(--wood)}
-.att img,.thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#333}
-.why{font-size:13px;font-weight:600}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-.chip.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.chip.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.chip.idle{background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
-.feed{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:380px;overflow:auto}
-.feed li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;font-size:14px}
-.feed li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wood);margin-top:7px}
-.feed time{font-size:12px;color:var(--mute);display:block}
-.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
-.col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px;align-content:start}
-.who{display:flex;gap:10px;align-items:center}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);text-align:left;padding:0;width:100%}
-.card:hover{border-color:var(--wood)}
-.card img{width:100%;height:110px;object-fit:cover}
-.card>div{padding:10px 12px;display:grid;gap:6px}
-.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--ok)}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-size:12px;color:var(--mute);font-weight:700}
-tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--wood) 8%,transparent)}
-.search{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;width:min(320px,100%)}
-/* drawer */
-.drawer{position:fixed;inset:0 0 0 auto;width:min(480px,100vw);background:var(--card);z-index:40;box-shadow:-20px 0 60px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .3s ease;overflow:auto;padding:20px;display:grid;gap:16px;align-content:start}
-.drawer:not(.open){visibility:hidden;transition:transform .3s,visibility 0s .3s}.drawer.open{transform:none}
-.x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);font-size:18px}
-.photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
-.photos img{width:130px;height:160px;object-fit:cover;border-radius:10px;scroll-snap-align:start;flex:none}
-.check{display:flex;gap:10px;align-items:center;min-height:42px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}
-.check input{width:20px;height:20px;accent-color:var(--ok)}
-.check.done span{text-decoration:line-through;color:var(--mute)}
-.issue{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);padding:10px 12px;border-radius:8px;font-size:14px;display:grid;gap:6px}
-.issue.res{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}
-.money{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.money div{background:var(--bg);border-radius:12px;padding:10px 12px}
-.money b{font-size:20px;display:block}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#121212;color:#efebe4;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .3s;font-weight:600;max-width:90vw}
-.toast.show{transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:16px}
-.modal.open{display:grid}
-.modal form{background:var(--card);border-radius:18px;padding:22px;width:min(460px,100%);display:grid;gap:12px}
-label{display:grid;gap:5px;font-size:13px;font-weight:600}
-input,select,textarea{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
-/* sub phone */
-.subwrap{display:grid;place-items:center;padding:28px 14px 60px;gap:14px}
-.phone{width:min(390px,100%);height:780px;max-height:calc(100vh - 140px);min-height:600px;border-radius:44px;background:#0d0d0d;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
-.screen{height:100%;border-radius:34px;background:var(--bg);overflow:auto;position:relative}
-.ph{background:#121212;color:#efebe4;padding:22px 18px 18px;display:grid;gap:4px;position:sticky;top:0;z-index:2}
-.pbody{padding:14px;display:grid;gap:12px}
-.jobbtn{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left;width:100%}
-.jobbtn img{width:64px;height:64px;border-radius:12px;object-fit:cover}
-.big{min-height:52px;border-radius:14px;border:0;font-weight:800;font-size:16px;width:100%}
-.big.dark{background:#121212;color:#efebe4}.big.wood{background:var(--wood);color:#fff}.big.line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
-.stepbtn{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;text-align:left;font-weight:600}
-.stepbtn .bx{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:900;color:#fff}
-.stepbtn.done .bx{background:var(--ok);border-color:var(--ok)}
-.stepbtn.done{color:var(--mute)}
-.qchips{display:flex;flex-wrap:wrap;gap:8px}
-.qchips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px}
-.ring{display:flex;gap:14px;align-items:center}
-.ring svg{width:64px;height:64px;flex:none}
-.hide{display:none!important}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:760px){.owner{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side button{flex:none}.note{display:none}.board{grid-template-columns:repeat(4,minmax(250px,80vw))}.hide-sm{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
-<div class="top">
-  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#9a643a"/><path d="M11 27V17a9 9 0 0 1 18 0v4a4 4 0 0 1-4 4h-2v6a3 3 0 0 0 3 3" fill="none" stroke="#efebe4" stroke-width="3.2" stroke-linecap="round"/><circle cx="16.5" cy="17.5" r="1.8" fill="#efebe4"/></svg>ELEPH CREW</a>
-  <div class="seg" role="group" aria-label="View as"><button id="rOwner" aria-pressed="true" data-i="rO">Oscar (owner)</button><button id="rSub" aria-pressed="false" data-i="rS">Subcontractor</button></div>
-  <span class="note sp" data-i="sample">Sample jobs and crew, for the demo</span>
-  <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div>
-</div>
-
-<div class="owner" id="owner">
-  <div class="side">
-    <button data-v="ov" aria-current="true"><span data-i="vOv">Overview</span><span class="cnt" id="attCnt">0</span></button>
-    <button data-v="crew" aria-current="false"><span data-i="vCrew">By subcontractor</span></button>
-    <button data-v="jobs" aria-current="false"><span data-i="vJobs">All jobs</span></button>
+<header class="top">
+  <div class="tb">
+    <a class="logo" href="index.html"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#9a643a"/><path d="M11 27V17a9 9 0 0 1 18 0v4a4 4 0 0 1-4 4h-2v6a3 3 0 0 0 3 3" fill="none" stroke="#efebe4" stroke-width="3.2" stroke-linecap="round"/><circle cx="16.5" cy="17.5" r="1.8" fill="#efebe4"/></svg>ELEPH CREW</a>
+    <div class="seg" role="group" aria-label="View as"><button id="rO" aria-pressed="true">Oscar (owner)</button><button id="rS" aria-pressed="false">Subcontractor</button></div>
+    <span class="note sp">Sample jobs and crew, for the demo</span>
+    <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div>
   </div>
-  <main id="view"></main>
-</div>
-
+  <nav class="nav" id="nav" aria-label="Sections"></nav>
+</header>
+<main id="owner"></main>
 <div class="subwrap hide" id="sub">
-  <label style="width:min(390px,100%)"><span data-i="viewing">Viewing the app as</span><select id="subPick"></select></label>
+  <label style="width:min(390px,100%)"><span id="pickL">Viewing the app as</span><select id="subPick"></select></label>
   <div class="phone"><div class="screen" id="screen"></div></div>
 </div>
-
-<aside class="drawer" id="drawer" aria-label="Job detail"></aside>
-<div class="modal" id="modal"><form id="newJob"></form></div>
+<div class="modal" id="modal"></div>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
 <div class="toast" id="toast" role="status"></div>
-
-<script>
-{
-const I={
-en:{rO:"Oscar (owner)",rS:"Subcontractor",sample:"Sample jobs and crew, for the demo",vOv:"Overview",vCrew:"By subcontractor",vJobs:"All jobs",viewing:"Viewing the app as",hi:"Good morning, Oscar",today:"Tuesday, December 1",newJob:"New job",kA:"Active jobs",kO:"On track",kN:"Need attention",kP:"Photos this week",attH:"Needs your attention",attNone:"Everything is on track. Nice.",feedH:"Live from the crew",crewH:"Jobs by subcontractor",crewP:"Every wall, who has it and how far along it is.",jobsH:"All jobs",search:"Search client, city or wall",tC:"Client",tW:"Wall",tS:"Sub",tP:"Progress",tD:"Due",tH:"Health",ok:"On track",behind:"Behind",issue:"Issue open",nophoto:"No photos 2+ days",up:"Starts soon",done:"Done",punch:"Punch list open",steps:"Steps",photos:"Photos",issues:"Issues",noIssues:"No issues reported.",resolve:"Mark resolved",resolved:"Resolved",msg:"Text sub",reassign:"Reassign to",value:"Job value",pay:"Sub payout",clientLink:"Send client a progress update",dueL:"Due",dayOf:(a,b)=>`Day ${a} of ${b}`,lastPhoto:d=>d===0?"Photo today":`Last photo ${d} day${d>1?"s":""} ago`,jobsN:n=>`${n} job${n===1?"":"s"}`,
-myJobs:"My jobs",hola:n=>`Hi ${n}`,subToday:"Here is your work. Check off steps and add photos so Oscar knows how it is going.",checkin:"I'm on site",checked:"Checked in at",addPhoto:"Add photo",report:"Report a problem",need:"Need material",send:"Send to Oscar",probPh:"What is the problem? Example: outlet is in the way of the shelf",back:"Back",mats:["Caulk","Paint","Wallpaper paste","Screws","Trim","MDF panels"],stepsLeft:n=>`${n} steps left`,allDone:"All steps done. Oscar will do the walkthrough.",
-f:{title:"New job",client:"Client last name",city:"City",type:"Wall type",sub:"Assign to",days:"Work days",save:"Create and notify sub",cancel:"Cancel"},
-a:{step:(s,j,st)=>`${s} finished "${st}" at ${j}`,photo:(s,j)=>`${s} added a photo at ${j}`,issue:(s,j)=>`${s} reported a problem at ${j}`,mat:(s,j,m)=>`${s} needs ${m} at ${j}`,in:(s,j)=>`${s} checked in at ${j}`,res:j=>`Oscar resolved an issue at ${j}`,re:(j,s)=>`${j} reassigned to ${s}`,nw:(j,s)=>`New job ${j} assigned to ${s}`},
-t:{msg:s=>`Demo: in the live app this opens a text to ${s}.`,client:"Demo: in the live app the client gets a link with photos and progress, no prices.",sent:"Sent to Oscar",photo:"Photo added. Oscar can see it now."}},
-es:{rO:"Oscar (dueño)",rS:"Subcontratista",sample:"Trabajos y equipo de ejemplo, para el demo",vOv:"Resumen",vCrew:"Por subcontratista",vJobs:"Todos los trabajos",viewing:"Viendo la app como",hi:"Buenos días, Oscar",today:"Martes, 1 de diciembre",newJob:"Nuevo trabajo",kA:"Trabajos activos",kO:"A tiempo",kN:"Necesitan atención",kP:"Fotos esta semana",attH:"Necesita tu atención",attNone:"Todo va a tiempo. Bien.",feedH:"En vivo del equipo",crewH:"Trabajos por subcontratista",crewP:"Cada pared, quién la tiene y qué tan avanzada va.",jobsH:"Todos los trabajos",search:"Buscar cliente, ciudad o pared",tC:"Cliente",tW:"Pared",tS:"Sub",tP:"Avance",tD:"Entrega",tH:"Estado",ok:"A tiempo",behind:"Atrasado",issue:"Problema abierto",nophoto:"Sin fotos 2+ días",up:"Empieza pronto",done:"Terminado",punch:"Detalles pendientes",steps:"Pasos",photos:"Fotos",issues:"Problemas",noIssues:"Sin problemas reportados.",resolve:"Marcar resuelto",resolved:"Resuelto",msg:"Mandar texto",reassign:"Reasignar a",value:"Valor del trabajo",pay:"Pago al sub",clientLink:"Mandar avance al cliente",dueL:"Entrega",dayOf:(a,b)=>`Día ${a} de ${b}`,lastPhoto:d=>d===0?"Foto hoy":`Última foto hace ${d} día${d>1?"s":""}`,jobsN:n=>`${n} trabajo${n===1?"":"s"}`,
-myJobs:"Mis trabajos",hola:n=>`Hola ${n}`,subToday:"Aquí está tu trabajo. Marca los pasos y sube fotos para que Oscar sepa cómo va.",checkin:"Ya llegué",checked:"Llegada registrada a las",addPhoto:"Subir foto",report:"Reportar un problema",need:"Necesito material",send:"Enviar a Oscar",probPh:"¿Cuál es el problema? Ejemplo: el contacto estorba la repisa",back:"Atrás",mats:["Sellador","Pintura","Pegamento de papel","Tornillos","Moldura","Paneles MDF"],stepsLeft:n=>`Faltan ${n} pasos`,allDone:"Todos los pasos listos. Oscar hará la revisión final.",
-f:{title:"Nuevo trabajo",client:"Apellido del cliente",city:"Ciudad",type:"Tipo de pared",sub:"Asignar a",days:"Días de trabajo",save:"Crear y avisar al sub",cancel:"Cancelar"},
-a:{step:(s,j,st)=>`${s} terminó "${st}" en ${j}`,photo:(s,j)=>`${s} subió una foto en ${j}`,issue:(s,j)=>`${s} reportó un problema en ${j}`,mat:(s,j,m)=>`${s} necesita ${m} en ${j}`,in:(s,j)=>`${s} llegó a ${j}`,res:j=>`Oscar resolvió un problema en ${j}`,re:(j,s)=>`${j} reasignado a ${s}`,nw:(j,s)=>`Nuevo trabajo ${j} asignado a ${s}`},
-t:{msg:s=>`Demo: en la app real esto abre un texto para ${s}.`,client:"Demo: en la app real el cliente recibe un link con fotos y avance, sin precios.",sent:"Enviado a Oscar",photo:"Foto subida. Oscar ya la puede ver."}}};
-let L="en",role="owner",view="ov",subId="luis",subJob=null,q="";
-const t=k=>I[L][k];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SUBS=[{id:"luis",n:"Luis M.",c:"#9a643a",tr:["Built-ins and carpentry","Empotrados y carpintería"]},{id:"andres",n:"Andrés R.",c:"#3f6e8c",tr:["Wallpaper","Papel tapiz"]},{id:"kevin",n:"Kevin T.",c:"#5f7d4a",tr:["Paint and finish","Pintura y acabado"]},{id:"marco",n:"Marco S.",c:"#8a4b6e",tr:["Electrical and fireplaces","Electricidad y chimeneas"]}];
-const S=id=>SUBS.find(s=>s.id===id);
-const st=(en,es,d=false)=>({en,es,d});
-let JOBS=[
-{id:1,cl:"Ramirez",city:"Lehi",w:["Media wall + linear fireplace","Pared de TV + chimenea lineal"],sub:"luis",day:3,days:5,due:"Dec 3",lp:0,val:9800,pay:3400,ph:["install-dark-wall","tv-wall-shelves"],steps:[st("Frame the wall","Armar la estructura",1),st("Run power for TV and fireplace","Pasar corriente para TV y chimenea",1),st("Hang panels","Poner paneles",1),st("Build floating shelves","Hacer repisas flotantes"),st("Install fireplace insert","Instalar chimenea"),st("Caulk and paint","Sellar y pintar"),st("Client walkthrough","Revisión con el cliente")],iss:[]},
-{id:2,cl:"Nguyen",city:"Draper",w:["Arched built-ins","Empotrados con arcos"],sub:"luis",day:2,days:6,due:"Dec 7",lp:1,val:14500,pay:5200,ph:["arched-built-ins"],steps:[st("Cut and assemble cabinets","Cortar y armar gabinetes",1),st("Build arches","Hacer los arcos"),st("Install shelves","Instalar repisas"),st("Paint","Pintar"),st("Hardware and doors","Herrajes y puertas")],iss:[]},
-{id:3,cl:"Peterson",city:"South Jordan",w:["Powder room wallpaper","Papel tapiz en medio baño"],sub:"andres",day:1,days:2,due:"Dec 2",lp:0,val:1650,pay:600,ph:["floral-powder"],steps:[st("Prime walls","Primer en paredes",1),st("Hang wallpaper","Poner papel tapiz"),st("Trim and clean seams","Recortar y limpiar uniones")],iss:[]},
-{id:4,cl:"Morales",city:"Eagle Mountain",w:["Basement kitchenette wallpaper","Papel tapiz en cocineta del sótano"],sub:"andres",day:2,days:3,due:"Dec 2",lp:0,val:2900,pay:1050,ph:["basement-wallpaper"],steps:[st("Remove outlet covers","Quitar tapas de contactos",1),st("Prime walls","Primer en paredes",1),st("Hang wallpaper","Poner papel tapiz"),st("Reinstall covers","Volver a poner tapas")],iss:[{en:"Wall behind the sink is not flat. Needs skim coat before paper.",es:"La pared detrás del fregadero no está pareja. Necesita resanar antes del papel.",by:"andres",r:false}]},
-{id:5,cl:"Jensen",city:"Herriman",w:["Slat accent wall","Pared de listones"],sub:"kevin",day:2,days:2,due:"Dec 1",lp:2,val:3200,pay:1100,ph:["slat-wall"],steps:[st("Paint back wall black","Pintar fondo negro",1),st("Install slats","Instalar listones",1),st("Touch up and caulk","Retocar y sellar"),st("Client walkthrough","Revisión con el cliente")],iss:[]},
-{id:6,cl:"Clark",city:"Saratoga Springs",w:["Home office accent wall","Pared de acento en oficina"],sub:"kevin",day:1,days:3,due:"Dec 4",lp:0,val:2700,pay:950,ph:["home-office"],steps:[st("Patch and sand","Resanar y lijar",1),st("Paint dark color","Pintar color oscuro"),st("Install slat panel","Instalar panel de listones"),st("Clean up","Limpiar")],iss:[]},
-{id:7,cl:"Hansen",city:"Orem",w:["Shiplap fireplace","Chimenea con shiplap"],sub:"marco",day:4,days:5,due:"Dec 2",lp:1,val:6900,pay:2400,ph:["shiplap-fireplace"],steps:[st("Frame bump-out","Armar el frente",1),st("Electrical for insert","Electricidad para la chimenea",1),st("Shiplap boards","Tablas de shiplap"),st("Mantel","Repisa de madera"),st("TV mount","Montar TV"),st("Paint","Pintar")],iss:[]},
-{id:8,cl:"Torres",city:"Riverton",w:["Modern fireplace wall","Pared moderna con chimenea"],sub:"marco",day:0,days:4,due:"Dec 8",lp:9,val:8400,pay:2900,ph:["fireplace-modern"],steps:[st("Frame wall","Armar la estructura"),st("Electrical","Electricidad"),st("Drywall and finish","Tablaroca y acabado"),st("Fireplace insert","Chimenea"),st("Paint","Pintar")],iss:[]},
-{id:9,cl:"Walker",city:"Provo",w:["Geometric wallpaper","Papel tapiz geométrico"],sub:"andres",day:2,days:2,due:"Nov 30",lp:1,val:2100,pay:750,ph:["geo-wallpaper"],steps:[st("Prime","Primer",1),st("Hang wallpaper","Poner papel tapiz",1),st("Fix corner seam (punch list)","Arreglar unión en la esquina (detalle)")],iss:[]}];
-let FEED=[["7:52",{en:"Luis M. checked in at Ramirez, Lehi",es:"Luis M. llegó a Ramirez, Lehi"}],["8:10",{en:"Andrés R. reported a problem at Morales, Eagle Mountain",es:"Andrés R. reportó un problema en Morales, Eagle Mountain"}],["8:31",{en:'Luis M. finished "Hang panels" at Ramirez, Lehi',es:'Luis M. terminó "Poner paneles" en Ramirez, Lehi'}]];
-const li=()=>L==="en"?0:1;
-const pct=j=>Math.round(j.steps.filter(s=>s.d).length/j.steps.length*100);
-const health=j=>{const p=pct(j);if(p===100)return["done","ok"];if(j.day===0)return["up","idle"];if(j.iss.some(i=>!i.r))return["issue","bad"];if(j.day>=j.days&&p<100)return[j.steps.filter(s=>!s.d).length===1&&j.days===j.day?"punch":"behind","warn"];if(j.lp>=2)return["nophoto","warn"];if(p+15<(j.day-1)/j.days*100)return["behind","warn"];return["ok","ok"]};
-const chip=j=>{const[k,c]=health(j);return`<span class="chip ${c}">${t(k)}</span>`};
-const jn=j=>`${j.cl}, ${j.city}`;
-const now=()=>{const d=new Date();return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")};
-function log(fn){FEED.push([now(),{en:fn("en"),es:fn("es")}])}
-function toast(m){const e=document.getElementById("toast");e.textContent=m;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),2800)}
-const av=s=>`<span class="av" style="background:${s.c}">${esc(s.n[0])}</span>`;
-const prog=j=>`<div class="prog"><i style="width:${pct(j)}%;background:${health(j)[1]==="bad"?"var(--bad)":health(j)[1]==="warn"?"var(--warn)":"var(--ok)"}"></i></div>`;
-const img=j=>{const p=j.ph[j.ph.length-1];return p.startsWith("blob:")?p:`img/${p}.jpg`};
-const src=p=>p.startsWith("blob:")?p:`img/${p}.jpg`;
-
-/* ---------- owner ---------- */
-function renderOwner(){
-  const act=JOBS.filter(j=>pct(j)<100||health(j)[0]==="punch"),att=JOBS.filter(j=>["bad","warn"].includes(health(j)[1]));
-  document.getElementById("attCnt").textContent=att.length;
-  const v=document.getElementById("view");
-  if(view==="ov"){
-    v.innerHTML=`<div class="bar"><div><h1>${t("hi")}</h1><span class="mute">${t("today")}</span></div><button class="btn" id="nj">+ ${t("newJob")}</button></div>
-    <div class="kpis"><div class="kpi"><b>${JOBS.filter(j=>pct(j)<100&&j.day>0).length}</b>${t("kA")}</div><div class="kpi"><b style="color:var(--ok)">${JOBS.filter(j=>health(j)[0]==="ok").length}</b>${t("kO")}</div><div class="kpi"><b style="color:var(--bad)">${att.length}</b>${t("kN")}</div><div class="kpi"><b>${14+JOBS.reduce((a,j)=>a+j.ph.filter(p=>p.startsWith("blob:")).length,0)}</b>${t("kP")}</div></div>
-    <div class="two"><section class="panel"><h2>${t("attH")}</h2>${att.length?att.map(j=>`<button class="att" data-j="${j.id}"><img src="${img(j)}" alt=""><span><b>${esc(jn(j))}</b><br><span class="mute">${esc(j.w[li()])} · ${esc(S(j.sub).n)}</span><br><span class="why">${health(j)[0]==="issue"?esc(j.iss.find(i=>!i.r)[L]):t(health(j)[0])+" · "+t("lastPhoto")(j.lp)}</span></span>${chip(j)}</button>`).join(""):`<p class="mute">${t("attNone")}</p>`}</section>
-    <section class="panel"><h2>${t("feedH")}</h2><ul class="feed">${FEED.slice().reverse().map(([tm,m])=>`<li><span>${esc(m[L])}<time>${tm}</time></span></li>`).join("")}</ul></section></div>`;
-  }else if(view==="crew"){
-    v.innerHTML=`<div class="bar"><div><h1>${t("crewH")}</h1><span class="mute">${t("crewP")}</span></div><button class="btn" id="nj">+ ${t("newJob")}</button></div>
-    <div class="board">${SUBS.map(s=>{const js=JOBS.filter(j=>j.sub===s.id);return`<section class="col"><div class="who">${av(s)}<div><h3>${esc(s.n)}</h3><span class="mute" style="font-size:13px">${esc(s.tr[li()])} · ${t("jobsN")(js.length)}</span></div></div>${js.map(j=>`<button class="card" data-j="${j.id}"><img src="${img(j)}" alt=""><div><b>${esc(jn(j))}</b><span class="mute" style="font-size:13px">${esc(j.w[li()])}</span>${prog(j)}<span class="row"><span>${pct(j)}% · ${j.day?t("dayOf")(j.day,j.days):t("up")}</span>${chip(j)}</span></div></button>`).join("")}</section>`}).join("")}</div>`;
-  }else{
-    const rows=JOBS.filter(j=>(jn(j)+j.w[li()]+S(j.sub).n).toLowerCase().includes(q.toLowerCase()));
-    v.innerHTML=`<div class="bar"><h1>${t("jobsH")}</h1><input class="search" id="q" placeholder="${t("search")}" value="${esc(q)}"></div>
-    <section class="panel"><table><thead><tr><th>${t("tC")}</th><th class="hide-sm">${t("tW")}</th><th>${t("tS")}</th><th>${t("tP")}</th><th class="hide-sm">${t("tD")}</th><th>${t("tH")}</th></tr></thead><tbody>${rows.map(j=>`<tr data-j="${j.id}"><td><b>${esc(j.cl)}</b><br><span class="mute">${esc(j.city)}</span></td><td class="hide-sm">${esc(j.w[li()])}</td><td>${esc(S(j.sub).n)}</td><td style="min-width:90px">${pct(j)}%${prog(j)}</td><td class="hide-sm">${esc(j.due)}</td><td>${chip(j)}</td></tr>`).join("")}</tbody></table></section>`;
-    const qi=document.getElementById("q");qi.oninput=e=>{q=e.target.value;renderOwner();const n=document.getElementById("q");n.focus();n.setSelectionRange(q.length,q.length)};
-  }
-  const nj=document.getElementById("nj");if(nj)nj.onclick=openNew;
-  v.querySelectorAll("[data-j]").forEach(e=>e.onclick=()=>openJob(+e.dataset.j));
-}
-function openJob(id){
-  const j=JOBS.find(x=>x.id===id),d=document.getElementById("drawer"),s=S(j.sub);
-  d.innerHTML=`<button class="x" id="dx" aria-label="Close">✕</button>
-  <div><h2 style="font-size:24px">${esc(jn(j))}</h2><span class="mute">${esc(j.w[li()])}</span></div>
-  <div class="row">${chip(j)}<span class="mute">${j.day?t("dayOf")(j.day,j.days):t("up")} · ${t("dueL")} ${esc(j.due)}</span></div>
-  ${prog(j)}
-  <div class="who">${av(s)}<div><b>${esc(s.n)}</b><br><span class="mute" style="font-size:13px">${esc(s.tr[li()])} · ${t("lastPhoto")(j.lp)}</span></div></div>
-  <h3>${t("photos")} (${j.ph.length})</h3><div class="photos">${j.ph.slice().reverse().map(p=>`<img src="${src(p)}" alt="">`).join("")}</div>
-  <h3>${t("steps")}</h3><div>${j.steps.map((x,i)=>`<label class="check ${x.d?"done":""}"><input type="checkbox" data-s="${i}" ${x.d?"checked":""}><span>${esc(x[L])}</span></label>`).join("")}</div>
-  <h3>${t("issues")}</h3>${j.iss.length?j.iss.map((x,i)=>`<div class="issue ${x.r?"res":""}"><span>${esc(x[L])}</span><span class="row"><span class="mute">${esc(S(x.by).n)}</span>${x.r?`<span class="chip ok">${t("resolved")}</span>`:`<button class="btn g" data-r="${i}" style="min-height:36px">${t("resolve")}</button>`}</span></div>`).join(""):`<p class="mute" style="margin:0">${t("noIssues")}</p>`}
-  <div class="money"><div><span class="mute">${t("value")}</span><b>$${j.val.toLocaleString()}</b></div><div><span class="mute">${t("pay")}</span><b>$${j.pay.toLocaleString()}</b></div></div>
-  <label>${t("reassign")}<select id="ra">${SUBS.map(x=>`<option value="${x.id}" ${x.id===j.sub?"selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="tm">${t("msg")}</button><button class="btn g" id="cu">${t("clientLink")}</button></div>`;
-  d.classList.add("open");
-  d.querySelector("#dx").onclick=()=>d.classList.remove("open");
-  d.querySelectorAll("[data-s]").forEach(c=>c.onchange=()=>{j.steps[+c.dataset.s].d=c.checked;openJob(id);renderOwner()});
-  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{j.iss[+b.dataset.r].r=true;log(l=>I[l].a.res(jn(j)));openJob(id);renderOwner()});
-  d.querySelector("#ra").onchange=e=>{j.sub=e.target.value;log(l=>I[l].a.re(jn(j),S(j.sub).n));openJob(id);renderOwner()};
-  d.querySelector("#tm").onclick=()=>toast(I[L].t.msg(S(j.sub).n));
-  d.querySelector("#cu").onclick=()=>toast(I[L].t.client);
-}
-function openNew(){
-  const f=I[L].f,m=document.getElementById("modal"),fm=document.getElementById("newJob");
-  fm.innerHTML=`<h2>${f.title}</h2><label>${f.client}<input id="nc" required></label><label>${f.city}<input id="ncity" required></label>
-  <label>${f.type}<select id="nt">${[["Slat accent wall","Pared de listones","slat-wall"],["Built-ins","Empotrados","built-in-wall"],["Fireplace wall","Pared con chimenea","fireplace-modern"],["Wallpaper","Papel tapiz","geo-wallpaper"]].map((o,i)=>`<option value="${i}">${o[li()]}</option>`).join("")}</select></label>
-  <label>${f.sub}<select id="ns">${SUBS.map(s=>`<option value="${s.id}">${esc(s.n)} · ${esc(s.tr[li()])}</option>`).join("")}</select></label>
-  <label>${f.days}<input id="nd" type="number" min="1" max="20" value="3"></label>
-  <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn g" id="nx">${f.cancel}</button><button class="btn">${f.save}</button></div>`;
-  m.classList.add("open");
-  fm.querySelector("#nx").onclick=()=>m.classList.remove("open");
-  fm.onsubmit=e=>{e.preventDefault();const c=fm.querySelector("#nc").value.trim(),ci=fm.querySelector("#ncity").value.trim();if(!c||!ci)return;
-    const ty=[["Slat accent wall","Pared de listones","slat-wall"],["Built-ins","Empotrados","built-in-wall"],["Fireplace wall","Pared con chimenea","fireplace-modern"],["Wallpaper","Papel tapiz","geo-wallpaper"]][+fm.querySelector("#nt").value];
-    const j={id:Date.now(),cl:c,city:ci,w:[ty[0],ty[1]],sub:fm.querySelector("#ns").value,day:0,days:+fm.querySelector("#nd").value||3,due:"TBD",lp:0,val:0,pay:0,ph:[ty[2]],steps:[st("Measure and prep","Medir y preparar"),st("Build","Construir"),st("Finish","Acabado"),st("Client walkthrough","Revisión con el cliente")],iss:[]};
-    JOBS.push(j);log(l=>I[l].a.nw(jn(j),S(j.sub).n));m.classList.remove("open");view="crew";syncSide();renderOwner()};
-}
-/* ---------- subcontractor ---------- */
-function renderSub(){
-  const s=S(subId),sc=document.getElementById("screen"),mine=JOBS.filter(j=>j.sub===subId);
-  const j=mine.find(x=>x.id===subJob);
-  if(!j){
-    sc.innerHTML=`<div class="ph"><span class="mute">${t("today")}</span><h1>${t("hola")(esc(s.n.split(" ")[0]))}</h1><span style="font-size:14px;color:#cfc9c0">${t("subToday")}</span></div>
-    <div class="pbody"><h2>${t("myJobs")}</h2>${mine.map(x=>`<button class="jobbtn" data-j="${x.id}"><img src="${img(x)}" alt=""><span><b>${esc(jn(x))}</b><br><span class="mute" style="font-size:13px">${esc(x.w[li()])}</span>${prog(x)}<span class="row" style="margin-top:4px"><span>${pct(x)}%</span>${x.day?t("dayOf")(x.day,x.days):t("up")}</span></span></button>`).join("")}</div>`;
-    sc.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{subJob=+b.dataset.j;renderSub();sc.scrollTop=0});return;
-  }
-  const left=j.steps.filter(x=>!x.d).length,p=pct(j),C=2*Math.PI*26;
-  sc.innerHTML=`<div class="ph"><button id="bk" style="all:unset;cursor:pointer;color:#cfc9c0;font-weight:600;min-height:32px">‹ ${t("back")}</button><h1 style="font-size:24px">${esc(jn(j))}</h1><span style="color:#cfc9c0">${esc(j.w[li()])}</span></div>
-  <div class="pbody">
-   <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-weight="800" font-size="15" fill="currentColor">${p}%</text></svg><div><b>${left?t("stepsLeft")(left):t("allDone")}</b><br><span class="mute" style="font-size:13px">${j.day?t("dayOf")(j.day,j.days):t("up")} · ${t("dueL")} ${esc(j.due)}</span></div></div>
-   <button class="big dark" id="ci">${j.inAt?`${t("checked")} ${j.inAt}`:t("checkin")}</button>
-   ${j.steps.map((x,i)=>`<button class="stepbtn ${x.d?"done":""}" data-s="${i}"><span class="bx">${x.d?"✓":""}</span>${esc(x[L])}</button>`).join("")}
-   <label class="big wood" style="display:grid;place-items:center;cursor:pointer">📷 ${t("addPhoto")}<input type="file" accept="image/*" id="up" class="hide"></label>
-   <div class="photos">${j.ph.slice().reverse().map(p=>`<img src="${src(p)}" alt="">`).join("")}</div>
-   <h3>${t("need")}</h3><div class="qchips">${t("mats").map(m=>`<button data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div>
-   <h3>${t("report")}</h3><textarea id="pb" rows="3" placeholder="${t("probPh")}"></textarea><button class="big line" id="ps">${t("send")}</button>
-  </div>`;
-  sc.querySelector("#bk").onclick=()=>{subJob=null;renderSub()};
-  sc.querySelector("#ci").onclick=()=>{if(j.inAt)return;j.inAt=now();if(!j.day)j.day=1;log(l=>I[l].a.in(s.n,jn(j)));toast(I[L].t.sent);renderSub()};
-  sc.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const x=j.steps[+b.dataset.s];x.d=!x.d;if(x.d)log(l=>I[l].a.step(s.n,jn(j),x[l]));renderSub()});
-  sc.querySelector("#up").onchange=e=>{const f=e.target.files[0];if(!f)return;j.ph.push(URL.createObjectURL(f));j.lp=0;log(l=>I[l].a.photo(s.n,jn(j)));toast(I[L].t.photo);renderSub()};
-  sc.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;log(l=>I[l].a.mat(s.n,jn(j),m));toast(I[L].t.sent)});
-  sc.querySelector("#ps").onclick=()=>{const v=sc.querySelector("#pb").value.trim();if(!v)return;j.iss.push({en:v,es:v,by:s.id,r:false});log(l=>I[l].a.issue(s.n,jn(j)));toast(I[L].t.sent);renderSub()};
-}
-/* ---------- shell ---------- */
-function syncSide(){document.querySelectorAll(".side button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===view))}
-document.querySelectorAll(".side button").forEach(b=>b.onclick=()=>{view=b.dataset.v;syncSide();renderOwner()});
-const subPick=document.getElementById("subPick");
-function fillPick(){subPick.innerHTML=SUBS.map(s=>`<option value="${s.id}" ${s.id===subId?"selected":""}>${esc(s.n)} · ${esc(s.tr[li()])}</option>`).join("")}
-subPick.onchange=e=>{subId=e.target.value;subJob=null;renderSub()};
-function setRole(r){role=r;document.getElementById("rOwner").setAttribute("aria-pressed",r==="owner");document.getElementById("rSub").setAttribute("aria-pressed",r==="sub");
-  document.getElementById("owner").classList.toggle("hide",r!=="owner");document.getElementById("sub").classList.toggle("hide",r!=="sub");document.getElementById("drawer").classList.remove("open");render()}
-document.getElementById("rOwner").onclick=()=>setRole("owner");document.getElementById("rSub").onclick=()=>setRole("sub");
-function render(){document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v});fillPick();role==="owner"?renderOwner():renderSub()}
-document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;document.documentElement.lang=L;document.querySelectorAll("[data-l]").forEach(x=>x.setAttribute("aria-pressed",x===b));try{localStorage.setItem("eleph-lang",L)}catch(e){}render();document.getElementById("drawer").classList.remove("open")});
-addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("drawer").classList.remove("open");document.getElementById("modal").classList.remove("open")}});
-try{const s=localStorage.getItem("eleph-lang");if(s){L=s;document.querySelectorAll("[data-l]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===L))}}catch(e){}
-if(location.hash==="#sub")role="sub";
-setRole(role);
-}
-</script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
