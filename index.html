@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://cgmillan1.github.io/eleph-designs/img/og.jpg"><meta property="og:url" content="https://cgmillan1.github.io/eleph-designs/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121110">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="img/hero/before.webp" as="image"><link rel="preload" href="img/hero/after.webp" as="image">
 <style>
 /* VOICE: a craftsman talking about his own work, plain and specific, English and Spanish
    IDEA: a job site, not a brochure: real walls, real frames from Oscar's reels, the wall being built
@@ -579,33 +580,35 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;
  try{await sendLive(d);showDone({mode:"sent",d})}catch(err){showDone({mode:"sms",d,fail:true})}
  finally{busy=false;nextB.removeAttribute("aria-busy");const sp=nextB.querySelector(".spin");if(sp)sp.outerHTML='<span class="arr">→</span>';$("#done").focus()}});
 
-/* ---------- hero: blue wall, painted gray, then the sculpted pattern comes in panel by panel (about 5.4s) ---------- */
+/* ---------- hero: blue wall, painted gray, then the pattern spreads from the center (about 2.9s):
+   gray paint wipes on, the pattern spreads out from the center of the wall, then a shine ---------- */
 const hero=$("#top"),cv=$("#cv"),cx=cv.getContext("2d"),tagb=$("#tagb");
 const CW=1122,CH=1402,load=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src="img/hero/"+n+".webp"});
 const ease=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const COLS=12,ROWS=15,tw=CW/COLS,th=CH/ROWS,tiles=[];
-for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const d=((c/COLS)*.45+(r/ROWS)*.55+Math.random()*.1)/1.1;tiles.push({c,r,d})}
+const cxm=COLS/2-.5,cym=ROWS*.42,maxd=Math.hypot(cxm,ROWS-cym);
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const d=Math.min(1,(Math.hypot(c-cxm,r-cym)/maxd)*.9+Math.random()*.1);tiles.push({c,r,d})}
 const off=document.createElement("canvas");off.width=CW;off.height=CH;const ox=off.getContext("2d");
-let imgs=null,t0=0,raf=0;
+let imgs=null,t0=0,raf=0;const DUR=2.95;
 function setTag(after){tagb.textContent=after?T[L].after:T[L].before;tagb.classList.toggle("after",after)}
 function frame(now){const t=(now-t0)/1000,[bf,gr,af]=imgs;
   cx.globalAlpha=1;cx.drawImage(bf,0,0,CW,CH);
-  const p=ease((t-.35)/1.05);
+  const p=ease((t-.1)/.6);
   if(p>0){ox.clearRect(0,0,CW,CH);ox.globalCompositeOperation="source-over";ox.drawImage(gr,0,0,CW,CH);ox.globalCompositeOperation="destination-in";
     const y=p*(CH+260)-130,g=ox.createLinearGradient(0,y-130,0,y+130);g.addColorStop(0,"#000");g.addColorStop(1,"rgba(0,0,0,0)");ox.fillStyle=g;ox.fillRect(0,0,CW,CH);cx.drawImage(off,0,0)}
-  for(const k of tiles){const a=ease((t-1.25-k.d*2.4)/.8);if(a<=0)continue;cx.globalAlpha=a;
+  for(const k of tiles){const a=ease((t-.55-k.d*1.25)/.45);if(a<=0)continue;cx.globalAlpha=a;
     const x=k.c*tw,y=k.r*th;cx.drawImage(af,x*af.width/CW,y*af.height/CH,tw*af.width/CW+1,th*af.height/CH+1,x,y,tw+1,th+1)}
-  const f=ease((t-4.5)/.5);if(f>0){cx.globalAlpha=f;cx.drawImage(af,0,0,CW,CH)}
-  const s=(t-4.6)/.8;if(s>0&&s<1){cx.globalAlpha=1;const sx=-300+s*(CW+600),g=cx.createLinearGradient(sx-160,0,sx+160,CH*.4);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,.16)");g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.fillRect(0,0,CW,CH)}
+  const f=ease((t-2.1)/.3);if(f>0){cx.globalAlpha=f;cx.drawImage(af,0,0,CW,CH)}
+  const s=(t-2.2)/.7;if(s>0&&s<1){cx.globalAlpha=1;const sx=-300+s*(CW+600),g=cx.createLinearGradient(sx-160,0,sx+160,CH*.4);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,.16)");g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.fillRect(0,0,CW,CH)}
   cx.globalAlpha=1;
-  cv.style.transform=`scale(${1.09-.03*ease(Math.min(t/5.4,1))})`;
-  setTag(t>3);
-  if(t<5.5)raf=requestAnimationFrame(frame);else hero.classList.add("done")}
+  cv.style.transform=`scale(${1.09-.03*ease(Math.min(t/DUR,1))})`;
+  setTag(t>1.4);
+  if(t<DUR)raf=requestAnimationFrame(frame);else hero.classList.add("done")}
 function play(){if(!imgs)return;cancelAnimationFrame(raf);hero.classList.remove("done");
   if(reduce){cx.drawImage(imgs[2],0,0,CW,CH);setTag(true);hero.classList.add("done");return}
   t0=performance.now();raf=requestAnimationFrame(frame)}
 Promise.all([load("before"),load("grey"),load("after")]).then(r=>{imgs=r;cx.drawImage(r[0],0,0,CW,CH);
-  const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();setTimeout(play,250)}},{threshold:.2});o.observe(cv)});
+  const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();play()}},{threshold:.2});o.observe(cv)});
 $("#again").onclick=play;window.__frameAt=t=>{cancelAnimationFrame(raf);t0=0;frame(t*1000);cancelAnimationFrame(raf)};
 window.__hero=()=>setTag(tagb.classList.contains("after"));
 
