@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms | Eleph Designs</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="theme-color" content="#121110">
+<style>
+body{margin:0;background:#ece7df;color:#151412;font:17px/1.65 Archivo,system-ui,sans-serif}
+header{background:#121110;color:#ece7df;padding:16px max(5vw,18px);display:flex;align-items:center;gap:16px}
+header a{color:inherit;font-weight:900;font-stretch:70%;font-size:20px;letter-spacing:.03em;text-decoration:none}
+.lang{margin-left:auto;display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(236,231,223,.45);overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 12px;font-weight:700;font-size:13px;min-height:28px}
+.lang button[aria-pressed=true]{background:#ece7df;color:#121110}
+.lang button:focus-visible{outline:3px solid #c98d59;outline-offset:-3px}
+main{max-width:760px;margin:0 auto;padding:48px max(5vw,18px) 80px}
+h1{font-size:clamp(36px,6vw,56px);font-stretch:70%;line-height:1;margin:0 0 8px}
+h2{font-size:22px;font-stretch:88%;margin:32px 0 6px}
+p,li{margin:0 0 10px}
+.mute{color:#6a645b}
+a{color:#9a643a}
+[lang]:not(html)[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><a href="index.html">ELEPH DESIGNS</a><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div></header>
+<main>
+<section lang="en">
+<h1>Terms</h1>
+<p class="mute">Last updated December 8, 2026</p>
+<h2>Free quotes</h2>
+<p>Quotes from this website are free and do not commit you or us to anything. A quote is an estimate based on what you tell us and your photos. The final price and scope are set in a written agreement after Oscar sees the space.</p>
+<h2>Photos on this site</h2>
+<p>The projects shown are real Eleph Designs work. Results vary by room, materials and finish. Please do not copy the photos or text without permission.</p>
+<h2>Website use</h2>
+<p>Please do not misuse the quote form, send spam or upload anything that is not about your project. We may block requests that look automated or abusive.</p>
+<h2>Links</h2>
+<p>This site links to Instagram and other services that have their own terms.</p>
+<h2>Contact</h2>
+<p>Questions? Text Oscar at 801-735-4184.</p>
+<p><a href="privacy.html">Privacy</a> · <a href="index.html">Back to the website</a></p>
+</section>
+<section lang="es" hidden>
+<h1>Términos</h1>
+<p class="mute">Actualizado el 8 de diciembre de 2026</p>
+<h2>Cotizaciones gratis</h2>
+<p>Las cotizaciones de este sitio son gratis y no te comprometen a nada, ni a nosotros. Una cotización es un estimado basado en lo que nos cuentas y tus fotos. El precio y el alcance final se fijan en un acuerdo por escrito después de que Oscar vea el espacio.</p>
+<h2>Fotos del sitio</h2>
+<p>Los proyectos que se muestran son trabajos reales de Eleph Designs. Los resultados cambian según el cuarto, los materiales y el acabado. Por favor no copies las fotos ni los textos sin permiso.</p>
+<h2>Uso del sitio</h2>
+<p>Por favor no uses mal el formulario de cotización, no mandes spam ni subas nada que no sea de tu proyecto. Podemos bloquear solicitudes que parezcan automáticas o abusivas.</p>
+<h2>Enlaces</h2>
+<p>Este sitio tiene enlaces a Instagram y otros servicios que tienen sus propios términos.</p>
+<h2>Contacto</h2>
+<p>¿Preguntas? Mándale texto a Oscar al 801-735-4184.</p>
+<p><a href="privacy.html">Privacidad</a> · <a href="index.html">Regresar al sitio</a></p>
+</section>
+</main>
+<script>
+{const set=l=>{document.documentElement.lang=l;document.querySelectorAll("main [lang]").forEach(s=>s.hidden=s.lang!==l);document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));try{localStorage.setItem("eleph-lang",l)}catch(e){}};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>set(b.dataset.l));let s=null;try{s=localStorage.getItem("eleph-lang")}catch(e){}set(s||"en")}
+</script>
+</body>
+</html>
