@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy | Eleph Designs</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="theme-color" content="#121110">
+<style>
+body{margin:0;background:#ece7df;color:#151412;font:17px/1.65 Archivo,system-ui,sans-serif}
+header{background:#121110;color:#ece7df;padding:16px max(5vw,18px);display:flex;align-items:center;gap:16px}
+header a{color:inherit;font-weight:900;font-stretch:70%;font-size:20px;letter-spacing:.03em;text-decoration:none}
+.lang{margin-left:auto;display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(236,231,223,.45);overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 12px;font-weight:700;font-size:13px;min-height:28px}
+.lang button[aria-pressed=true]{background:#ece7df;color:#121110}
+.lang button:focus-visible{outline:3px solid #c98d59;outline-offset:-3px}
+main{max-width:760px;margin:0 auto;padding:48px max(5vw,18px) 80px}
+h1{font-size:clamp(36px,6vw,56px);font-stretch:70%;line-height:1;margin:0 0 8px}
+h2{font-size:22px;font-stretch:88%;margin:32px 0 6px}
+p,li{margin:0 0 10px}
+.mute{color:#6a645b}
+a{color:#9a643a}
+[lang]:not(html)[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><a href="index.html">ELEPH DESIGNS</a><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div></header>
+<main>
+<section lang="en">
+<h1>Privacy</h1>
+<p class="mute">Last updated December 8, 2026</p>
+<p>Eleph Designs ("we") builds custom walls in Utah. This page explains what we collect on this website and what we do with it.</p>
+<h2>What we collect</h2>
+<p>Only what you type into the free quote form: your name, phone number, city, the kind of wall you want, when you want it, a description of the room and any photos you choose to send. We do not use advertising trackers and we do not record your visit.</p>
+<h2>How we use it</h2>
+<p>Only to answer your quote request, plan your project and keep in touch about that project. We do not sell or rent your information, and we do not share it with anyone except the services that run the website and the quote system for us, who may only use it to provide that service.</p>
+<h2>Text messages</h2>
+<p>If you check the box that Oscar can text you, we will only text you about your quote and project. No marketing texts. Message and data rates may apply. Reply STOP to stop at any time, or HELP for help. If you do not check the box, we will call instead. If you send us your details by text yourself, we reply to that conversation.</p>
+<h2>How long we keep it</h2>
+<p>Quote requests that do not become a project are deleted within 12 months. Photos you send for a quote are deleted within 90 days unless they become part of your project.</p>
+<h2>Your choices</h2>
+<p>You can ask us to show you, correct or delete your information at any time. Text 801-735-4184 or send a message to <a href="https://www.instagram.com/elephdesigns.ut/">@elephdesigns.ut</a> on Instagram.</p>
+<h2>Children</h2>
+<p>This website is for adults planning work on their home. We do not knowingly collect information from children under 13.</p>
+<h2>Changes</h2>
+<p>If we change this page, we will update the date at the top.</p>
+<p><a href="index.html">Back to the website</a></p>
+</section>
+<section lang="es" hidden>
+<h1>Privacidad</h1>
+<p class="mute">Actualizado el 8 de diciembre de 2026</p>
+<p>Eleph Designs ("nosotros") construye paredes a la medida en Utah. Esta página explica qué datos recibimos en este sitio y qué hacemos con ellos.</p>
+<h2>Qué recibimos</h2>
+<p>Solo lo que escribes en el formulario de cotización gratis: tu nombre, teléfono, ciudad, el tipo de pared que quieres, cuándo la quieres, una descripción del cuarto y las fotos que decidas mandar. No usamos rastreadores de publicidad ni grabamos tu visita.</p>
+<h2>Para qué lo usamos</h2>
+<p>Solo para contestar tu cotización, planear tu proyecto y estar en contacto sobre ese proyecto. No vendemos ni rentamos tus datos y no los compartimos con nadie, salvo los servicios que hacen funcionar el sitio y el sistema de cotizaciones, que solo pueden usarlos para dar ese servicio.</p>
+<h2>Mensajes de texto</h2>
+<p>Si marcas la casilla para que Oscar te mande mensajes, solo te escribiremos sobre tu cotización y tu proyecto. Sin mensajes de publicidad. Pueden aplicar cargos de mensajes y datos. Responde STOP para dejar de recibirlos o HELP para pedir ayuda. Si no marcas la casilla, te llamaremos. Si tú nos mandas tus datos por texto, contestamos en esa misma conversación.</p>
+<h2>Cuánto tiempo lo guardamos</h2>
+<p>Las cotizaciones que no se convierten en proyecto se borran en un máximo de 12 meses. Las fotos de una cotización se borran en 90 días, salvo que formen parte de tu proyecto.</p>
+<h2>Tus opciones</h2>
+<p>Puedes pedirnos ver, corregir o borrar tus datos cuando quieras. Manda un texto al 801-735-4184 o un mensaje a <a href="https://www.instagram.com/elephdesigns.ut/">@elephdesigns.ut</a> en Instagram.</p>
+<h2>Menores</h2>
+<p>Este sitio es para adultos que planean trabajos en su casa. No recibimos a propósito datos de menores de 13 años.</p>
+<h2>Cambios</h2>
+<p>Si cambiamos esta página, actualizaremos la fecha de arriba.</p>
+<p><a href="index.html">Regresar al sitio</a></p>
+</section>
+</main>
+<script>
+{const set=l=>{document.documentElement.lang=l;document.querySelectorAll("main [lang]").forEach(s=>s.hidden=s.lang!==l);document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));try{localStorage.setItem("eleph-lang",l)}catch(e){}};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>set(b.dataset.l));let s=null;try{s=localStorage.getItem("eleph-lang")}catch(e){}set(s||"en")}
+</script>
+</body>
+</html>
