@@ -555,6 +555,8 @@ backB.onclick=()=>go(Math.max(0,cur_s-1));
 const data=()=>({name:$("#fn").value.trim(),phone:$("#fp").value.trim(),city:$("#fc").value.trim(),
  types:[...document.querySelectorAll("input[name=t]:checked")].map(x=>x.value),when:$("#fw").selectedIndex,whenTxt:$("#fw").selectedOptions[0].textContent,
  desc:$("#fd").value.trim(),smsOk:$("#fok").checked,lang:L});
+/* demo only: until Supabase is connected, keep the request in this browser so it shows up in Oscar's panel (app.html, Requests) */
+function demoLead(d){try{const a=JSON.parse(localStorage.getItem("eleph-leads")||"[]");a.push({id:"w"+Date.now(),name:d.name,phone:d.phone,city:d.city,types:d.types.filter(t=>t!=="unsure"),when:d.whenTxt,desc:d.desc,at:new Date().toISOString()});localStorage.setItem("eleph-leads",JSON.stringify(a.slice(-10)))}catch(_){}}
 function smsHref(d){const t=T[L],names=d.types.map(k=>k==="unsure"?t.unsure:(BUILD.find(b=>b.k===k)||{n:[k,k]}).n[li()]).join(", ");
  const lines=[t.smsHi,`${t.smsN}: ${d.name}`,d.city&&`${t.smsCity}: ${d.city}`,names&&`${t.smsW}: ${names}`,`${t.smsWhen}: ${d.whenTxt}`,d.desc&&`${t.smsD}: ${d.desc}`,t.smsFrom].filter(Boolean);
  return `sms:${OSCAR_SMS}?&body=${encodeURIComponent(lines.join("\n"))}`}
@@ -575,7 +577,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;
  if(cur_s===0){if(!d.types.length){say(T[L].needT);return}go(1);return}
  if(cur_s===1){go(2);return}
  if(!d.name||d.phone.replace(/\D/g,"").length<10){say(T[L].need);(d.name?$("#fp"):$("#fn")).focus();return}
- if(!LIVE){showDone({mode:"sms",d});$("#done").focus();return}
+ if(!LIVE){demoLead(d);showDone({mode:"sms",d});$("#done").focus();return}
  busy=true;nextB.setAttribute("aria-busy","true");nextB.querySelector(".arr").outerHTML='<span class="spin arr" aria-hidden="true"></span>';stepUI();
  try{await sendLive(d);showDone({mode:"sent",d})}catch(err){showDone({mode:"sms",d,fail:true})}
  finally{busy=false;nextB.removeAttribute("aria-busy");const sp=nextB.querySelector(".spin");if(sp)sp.outerHTML='<span class="arr">→</span>';$("#done").focus()}});

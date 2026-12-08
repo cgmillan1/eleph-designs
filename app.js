@@ -1,6 +1,6 @@
 {
 /* ================= state ================= */
-let L="en",role="owner",view="dash",pid=null,ptab="sum",pf="all",sf="all",pmode="cards",q="",thread=null,subId="luis",sview="jobs",sjob=null,ffeed="all";
+let dmOpen=null,L="en",role="owner",view="dash",pid=null,ptab="sum",pf="all",sf="all",pmode="cards",q="",thread=null,subId="luis",sview="jobs",sjob=null,ffeed="all";
 try{const s=localStorage.getItem("eleph-lang");if(s)L=s}catch(e){}
 const T=(en,es)=>L==="es"?es:en;
 const $=s=>document.querySelector(s);
@@ -59,8 +59,16 @@ function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");cl
 const ICO={cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg>',jobs:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',img:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>'};
 
 /* ================= owner views ================= */
-function nav(){const it=[["dash",T("Dashboard","Resumen")],["projects",T("Projects","Proyectos")],["leads",T("Requests","Solicitudes"),newLeads()],["crew",T("Subcontractors","Subcontratistas")],["inbox",T("Messages","Mensajes"),ownerUnread()],["pay",T("Sub payments","Pagos a subs"),owedJobs().length],["profit",T("Profit and taxes","Ganancias e impuestos")],["report",T("Weekly report","Reporte semanal")],["feed",T("Activity","Actividad")]];
- return it.map(([k,l,n])=>`<button data-v="${k}" aria-current="${view===k||(view==="project"&&k==="projects")}">${l}${n?`<span class="cnt">${n}</span>`:""}</button>`).join("")}
+const GROUP={dash:"dash",projects:"projects",project:"projects",leads:"leads",crew:"crew",pay:"crew",inbox:"inbox",report:"biz",profit:"biz",feed:"biz"};
+let lastCrew="crew",lastBiz="report";
+const NICO={dash:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',projects:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',leads:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',crew:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/>',inbox:'<path d="M4 5h16v11H9l-5 4z"/>',biz:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+function nav(){const it=[["dash",T("Home","Inicio")],["projects",T("Projects","Obras")],["leads",T("Requests","Pedidos"),newLeads()],["crew",T("Crew","Equipo"),owedJobs().length],["inbox",T("Messages","Mensajes"),ownerUnread()],["biz",T("Business","Negocio")]];
+ const g=GROUP[view]||view;
+ return it.map(([k,l,n])=>`<button data-v="${k==="crew"?lastCrew:k==="biz"?lastBiz:k}" aria-current="${g===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${NICO[k]}</svg><span class="nl">${l}</span>${n?`<span class="cnt">${n}</span>`:""}</button>`).join("")}
+/* sections that live inside a tab: a short selector at the top that remembers the last choice */
+function subnav(){const g=GROUP[view];
+ const o=g==="crew"?[["crew",T("Subcontractors","Subcontratistas")],["pay",T("Payments","Pagos"),owedJobs().length]]:g==="biz"?[["report",T("Weekly report","Reporte")],["profit",T("Profit and taxes","Ganancias")],["feed",T("Activity","Actividad")]]:null;
+ return o?`<div class="subnav" role="group">${o.map(([k,l,n])=>`<button data-v="${k}" aria-pressed="${view===k}">${l}${n?` <span class="cnt">${n}</span>`:""}</button>`).join("")}</div>`:""}
 function dash(){
  const A=active(),att=JOBS.filter(isAtt),photosWk=JOBS.reduce((a,j)=>a+j.ph.filter(p=>Date.now()-p.at<7*864e5).length,0);
  const booked=JOBS.filter(j=>j.start>=dd(-30)).reduce((a,j)=>a+j.val,0),owed=A.reduce((a,j)=>a+j.pay,0);
@@ -71,16 +79,20 @@ function dash(){
  att.forEach(j=>{const h=health(j);alerts.push(`<button class="alrow" data-open="${j.id}"><img src="${IMG(lastPh(j).src)}" alt=""><span><b>${esc(jn(j))}</b> <span class="mute small">· ${esc(j.w[li()])}${j.sub?" · "+esc(S(j.sub).n):""}</span><br><span class="why">${h[0]==="issue"?esc(j.iss.find(i=>!i.r)[L]):esc(h[2])+(h[0]==="unassigned"?" · "+T("starts","empieza")+" "+fdate(j.start):"")}</span></span>${chip(j)}</button>`)});
  const prow=j=>`<button class="alrow" data-open="${j.id}"><img src="${IMG(lastPh(j).src)}" alt=""><span><span class="row"><b>${esc(jn(j))}</b><span class="mute">${pct(j)}%</span></span>${bar(j)}<span class="row" style="margin-top:4px"><span class="mute">${esc(j.w[li()])} · ${j.sub?esc(S(j.sub).n):T("Unassigned","Sin asignar")}</span><span class="mute">${T("Due","Entrega")} ${fdate(j.due)}</span></span></span>${chip(j)}</button>`;
  const wk=JOBS.filter(j=>j.st!=="done").flatMap(j=>j.steps.filter(s=>!s.d&&s.due&&s.due<=dd(6)).map(s=>({s,j}))).sort((a,b)=>a.s.due.localeCompare(b.s.due)).slice(0,9);
- return`<div class="head"><div><h1>${T("Good afternoon, Oscar","Buenas tardes, Oscar")}</h1><span class="mute">${TODAY.toLocaleDateString(L==="es"?"es-MX":"en-US",{weekday:"long",month:"long",day:"numeric"})} · ${T("everything in one place","todo en un solo lugar")}</span></div><div class="tools"><button class="btn g" data-v="inbox">${T("Message crew","Mensaje al equipo")}</button><button class="btn" data-new>+ ${T("New project","Nuevo proyecto")}</button></div></div>
- <div class="kpis">${k(T("Active projects","Proyectos activos"),A.length,T("on the walls now","en obra ahora"),"","projects")}${k(T("New requests","Solicitudes nuevas"),newLeads(),T("waiting for a reply","esperando respuesta"),newLeads()?"warn":"","leads")}${k(T("Need attention","Necesitan atención"),att.length,T("see the list below","ver la lista abajo"),att.length?"bad":"ok","projects")}${k(T("Photos this week","Fotos esta semana"),photosWk,T("sent by the crew","mandadas por el equipo"),"","feed")}${k(T("Booked last 30 days","Vendido en 30 días"),money(booked),T("in contracts","en contratos"),"","projects")}${k(T("Owed to subs","Por pagar a subs"),money(owed),T("on active jobs","en trabajos activos"),"","crew")}</div>
+ return`<div class="head"><div><h1>${T("Good afternoon, Oscar","Buenas tardes, Oscar")}</h1><span class="mute">${TODAY.toLocaleDateString(L==="es"?"es-MX":"en-US",{weekday:"long",month:"long",day:"numeric"})} · ${T("everything in one place","todo en un solo lugar")}</span></div></div>
+ ${window.ElephQuick?ElephQuick.html():""}
+ <div class="kpis">${k(T("Active projects","Proyectos activos"),A.length,T("on the walls now","en obra ahora"),"","projects")}${k(T("Need attention","Necesitan atención"),att.length,T("see the list below","ver la lista abajo"),att.length?"bad":"ok","projects")}${k(T("Booked last 30 days","Vendido en 30 días"),money(booked),T("in contracts","en contratos"),"","projects")}${k(T("Owed to subs","Por pagar a subs"),money(owed),T("on active jobs","en trabajos activos"),"","pay")}</div>
  <div class="grid">
   <section class="card c8"><div class="th"><h2>${T("Needs your attention","Necesita tu atención")}</h2><span class="mute small">${alerts.length}</span></div>${alerts.join("")||`<p class="mute">${T("Everything is on track.","Todo va a tiempo.")}</p>`}</section>
+  </div>
+ <details class="dmore" id="dmore"><summary>${T("More: crew today, progress, next 7 days, sales","Más: equipo hoy, avance, próximos 7 días, ventas")}</summary><div class="grid">
   <section class="card c4"><div class="th"><h2>${T("Crew today","Equipo hoy")}</h2><button class="lnk" data-v="crew">${T("All","Todos")} →</button></div>${SUBS.map(s=>{const js=active().filter(j=>j.sub===s.id&&j.day>0),cur=js.find(j=>j.inAt)||js[0],un=MSGS.filter(m=>m.sub===s.id&&m.from!=="oscar"&&!m.read).length;return`<div class="ct">${av(s.id)}<div><b>${esc(s.n)}</b>${un?` <span class="cnt">${un}</span>`:""}<br><span class="small mute"><i class="dot" style="background:${cur&&cur.inAt?"var(--ok)":"#b9b3a9"}"></i>${cur?(cur.inAt?T("On site at ","En obra en ")+esc(cur.cl):T("Today: ","Hoy: ")+esc(cur.cl)):T("No job today","Sin trabajo hoy")}${cur?" · "+esc(ftime(lastPh(cur).at)):""}</span></div><button class="btn g sm" data-msg="${s.id}">${T("Message","Mensaje")}</button></div>`}).join("")}</section>
   <section class="card c8"><div class="th"><h2>${T("Project progress","Avance de proyectos")}</h2><button class="lnk" data-v="projects">${T("All projects","Todos los proyectos")} →</button></div>${JOBS.filter(j=>j.st!=="done").map(prow).join("")}</section>
   <section class="card c4"><div class="th"><h2>${T("Next 7 days","Próximos 7 días")}</h2></div><ul class="wk">${wk.map(({s,j})=>`<li><time class="${s.due<dd(0)?"late":""}">${s.due===dd(0)?T("Today","Hoy"):fdate(s.due)}</time><div><b>${esc(s[L])}</b><br><span class="small mute">${esc(jn(j))} · ${j.sub?esc(S(j.sub).n):T("Unassigned","Sin asignar")}</span></div></li>`).join("")}</ul></section>
   <section class="card c7"><div class="th"><h2>${T("Work booked by month","Trabajo vendido por mes")}</h2><span class="small mute">${T("Contracts signed","Contratos firmados")}</span></div><div class="fig" id="chart"></div></section>
   <section class="card c5"><div class="th"><h2>${T("Latest from the crew","Lo último del equipo")}</h2><button class="lnk" data-v="feed">${T("Activity","Actividad")} →</button></div>${feedList(EV.slice(0,6))}</section>
- </div>`}
+ </div></details>`}
+
 function feedList(list){return`<ul class="feed">${list.map(e=>`<li>${e.sub?av(e.sub,1):'<span class="av sm" style="background:var(--wood)">★</span>'}<span>${e.sub?`<b>${esc(S(e.sub).n)}</b> `:""}${esc(L==="es"?e.es:e.en)}${e.job?` · <button class="lnk" data-open="${e.job}">${esc(jn(J(e.job)))}</button>`:""}<time>${ftime(e.at)}</time></span>${e.img?`<img src="${IMG(e.img)}" alt="" data-lb="${IMG(e.img)}">`:"<span></span>"}</li>`).join("")}</ul>`}
 function drawChart(){const el=$("#chart");if(!el)return;const D=[["Jul",18400],["Aug",22100],["Sep",19800],["Oct",26500],["Nov",31200],[L==="es"?"Dic":"Dec",JOBS.filter(j=>j.start>=dd(0)||j.st==="new").reduce((a,j)=>a+j.val,0)]].map(([m,v])=>[L==="es"?({Jul:"Jul",Aug:"Ago",Sep:"Sep",Oct:"Oct",Nov:"Nov"}[m]||m):m,v]);
  const draw=()=>{const W=el.clientWidth,H=el.clientHeight,mx=Math.max(...D.map(d=>d[1]))*1.15,bw=Math.min(64,W/D.length*.55),gap=W/D.length;
@@ -126,7 +138,7 @@ function feed(){
 function project(){
  const j=J(pid);if(!j){view="projects";return projects()}
  MSGS.filter(m=>m.job===j.id&&m.from!=="oscar").forEach(m=>m.read=true);
- const tabs=[["sum",T("Summary","Resumen")],["photos",T("Photos","Fotos")+` (${j.ph.length})`],["msgs",T("Messages","Mensajes")],["quote",T("Quote","Cotización")],["money",T("Money","Dinero")],["client",T("Client","Cliente")]];
+ const tabs=[["sum",T("Summary","Resumen")],["photos",T("Photos","Fotos"),j.ph.length],["msgs",T("Chat","Chat"),MSGS.filter(m=>m.job===j.id&&m.from!=="oscar"&&!m.read).length],["quote",T("Quote","Cotización"),quoteOf(j).st==="draft"?"!":0],["money",T("Money","Dinero")],["client",T("Client","Cliente")]];
  let body="";
  if(ptab==="sum")body=`<div class="grid"><section class="card c7"><div class="th"><h2>${T("Steps","Pasos")}</h2><span class="mute">${pct(j)}%</span></div>${bar(j)}<div>${j.steps.map((s,i)=>`<label class="check ${s.d?"done":""}"><input type="checkbox" data-step="${i}" ${s.d?"checked":""}><span>${esc(s[L])}</span>${s.due?`<time>${fdate(s.due)}</time>`:""}</label>`).join("")}</div><form class="comp" data-addstep style="padding:0;border:0"><input type="text" name="t" placeholder="${T("Add a step","Agregar un paso")}"><button class="btn sm">${T("Add","Agregar")}</button></form></section>
  <section class="card c5"><h2>${T("Problems","Problemas")}</h2>${j.iss.map((x,i)=>`<div class="issue ${x.r?"res":""}"><span>${esc(x[L]||x.en)}</span><span class="row"><span class="mute">${esc(S(x.by)?.n||"")} · ${ftime(x.at)}</span>${x.r?`<span class="chip ok">${T("Resolved","Resuelto")}</span>`:`<button class="btn g sm" data-res="${i}">${T("Mark resolved","Marcar resuelto")}</button>`}</span></div>`).join("")||`<p class="mute">${T("No problems reported.","Sin problemas reportados.")}</p>`}
@@ -136,7 +148,7 @@ function project(){
  if(ptab==="msgs")body=j.sub?`<div class="chat" style="grid-template-columns:1fr"><div class="conv"><div class="convh"><div class="who">${av(j.sub)}<div><b>${esc(S(j.sub).n)}</b><br><span class="small mute">${T("Messages about this project","Mensajes de este proyecto")}</span></div></div></div>${chatBox(j.sub,j.id)}</div></div>`:`<section class="card"><p class="mute">${T("Assign a subcontractor first to message them.","Primero asigna un subcontratista para mandarle mensajes.")}</p></section>`;
  if(ptab==="quote"){const qq=quoteOf(j),tot=qTotal(qq),stc={draft:["idle",T("Draft","Borrador")],sent:["new",T("Sent, waiting for approval","Enviada, esperando aprobación")],approved:["ok",T("Approved","Aprobada")]}[qq.st];
  body=`<section class="card"><div class="th"><div><h2>${T("Quote","Cotización")} ${esc(qq.n)}</h2><span class="chip ${stc[0]}">${stc[1]}${qq.st==="approved"?` · ${esc(qq.by||"")} · ${fdate(qq.at)}`:""}</span></div><div class="tools"><button class="btn g" data-pdf>${T("Download PDF","Descargar PDF")}</button>${qq.st!=="approved"?`<button class="btn" data-qsend>${qq.st==="sent"?T("Send again","Mandar otra vez"):T("Send to client for approval","Mandar al cliente para aprobar")}</button>`:""}</div></div>
- <table><thead><tr><th>${T("Description","Descripción")}</th><th class="n" style="width:80px">${T("Qty","Cant.")}</th><th class="n" style="width:130px">${T("Price","Precio")}</th><th class="n" style="width:120px">${T("Total","Total")}</th><th style="width:44px"></th></tr></thead><tbody>${qq.lines.map((l,i)=>`<tr><td><input data-ql="${i}" data-qf="d" value="${esc(l.d[li()])}" ${qq.st==="approved"?"disabled":""} style="width:100%"></td><td class="n"><input type="number" min="0" data-ql="${i}" data-qf="q" value="${l.q}" ${qq.st==="approved"?"disabled":""} style="width:70px;text-align:right"></td><td class="n"><input type="number" min="0" data-ql="${i}" data-qf="p" value="${l.p}" ${qq.st==="approved"?"disabled":""} style="width:120px;text-align:right"></td><td class="n"><b>${money(l.q*l.p)}</b></td><td>${qq.st==="approved"?"":`<button class="btn g sm" data-qdel="${i}" aria-label="${T("Remove","Quitar")}">✕</button>`}</td></tr>`).join("")}</tbody>
+ <table class="qtab"><thead><tr><th>${T("Description","Descripción")}</th><th class="n" style="width:80px">${T("Qty","Cant.")}</th><th class="n" style="width:130px">${T("Price","Precio")}</th><th class="n" style="width:120px">${T("Total","Total")}</th><th style="width:44px"></th></tr></thead><tbody>${qq.lines.map((l,i)=>`<tr><td><input data-ql="${i}" data-qf="d" value="${esc(l.d[li()])}" ${qq.st==="approved"?"disabled":""} style="width:100%"></td><td class="n"><input type="number" min="0" data-ql="${i}" data-qf="q" value="${l.q}" ${qq.st==="approved"?"disabled":""} style="width:70px;text-align:right"></td><td class="n"><input type="number" min="0" data-ql="${i}" data-qf="p" value="${l.p}" ${qq.st==="approved"?"disabled":""} style="width:120px;text-align:right"></td><td class="n"><b>${money(l.q*l.p)}</b></td><td>${qq.st==="approved"?"":`<button class="btn g sm" data-qdel="${i}" aria-label="${T("Remove","Quitar")}">✕</button>`}</td></tr>`).join("")}</tbody>
  <tfoot><tr><td colspan="3" class="n"><b>${T("Total","Total")}</b></td><td class="n"><b style="font-size:20px">${money(tot)}</b></td><td></td></tr></tfoot></table>
  ${qq.st==="approved"?`<p class="small mute" style="margin:0">${T("Approved quotes are locked. To change the price, make a change order.","Las cotizaciones aprobadas quedan cerradas. Para cambiar el precio, haz una orden de cambio.")}</p>`:`<div class="tools"><button class="btn g sm" data-qadd>+ ${T("Add line","Agregar línea")}</button><span class="small mute">${T("The contract amount updates with the total.","El monto del contrato se actualiza con el total.")}</span></div>`}</section>`}
  if(ptab==="money"){const ex=EXPENSES.filter(x=>x.job===j.id),exs=ex.reduce((a,x)=>a+x.amt,0),col=CPAY.filter(p=>p.job===j.id),cols=col.reduce((a,p)=>a+p.amt,0),real=j.val-exs-j.pay;
@@ -146,10 +158,10 @@ function project(){
  <div class="grid"><label class="c4">${T("Contract","Contrato")}<input type="number" min="0" data-mf="val" value="${j.val}"></label><label class="c4">${T("Sub payout","Pago al sub")}<input type="number" min="0" data-mf="pay" value="${j.pay}"></label></div><p class="small mute" style="margin:0">${T("Subcontractors and clients never see these numbers.","Los subcontratistas y los clientes nunca ven estos números.")}</p></section>`}
  if(ptab==="client"){const url=clientUrl(j);body=`<section class="card"><h2>${T("Client","Cliente")}</h2><dl class="info"><dt>${T("Name","Nombre")}</dt><dd>${esc(j.cl)}</dd><dt>${T("Phone","Teléfono")}</dt><dd>${esc(j.phone)}</dd><dt>${T("Address","Dirección")}</dt><dd>${esc([j.addr,j.city].filter(Boolean).join(", "))}</dd><dt>${T("Wall","Pared")}</dt><dd>${esc(j.w[li()])}</dd><dt>${T("Dates","Fechas")}</dt><dd>${fdate(j.start)} → ${fdate(j.due)}</dd></dl></section>
  <section class="card"><div class="th"><h2>${T("Client progress page","Página de avance del cliente")}</h2><a class="btn sm" href="${url}" target="_blank" rel="noopener">${T("Open it","Abrirla")} ↗</a></div><p class="mute" style="margin:0">${T("The client sees progress, steps, photos and can approve the quote. Never your costs, sub payouts or profit.","El cliente ve el avance, los pasos y las fotos, y puede aprobar la cotización. Nunca ve tus costos, pagos a subs ni ganancia.")}</p><div class="tools"><input readonly value="${esc(url)}" style="flex:1;min-width:240px" aria-label="Link"><button class="btn g" data-copy="${esc(url)}">${T("Copy link","Copiar link")}</button><button class="btn" data-cupd>${T("Text it to the client","Mandarlo por texto")}</button></div></section>`}
- return`<div><button class="lnk" data-v="projects">← ${T("Projects","Proyectos")}</button></div>
- <section class="card phead"><img src="${IMG(lastPh(j).src)}" alt=""><div><span class="small mute">${esc([j.addr,j.city].filter(Boolean).join(", "))}</span><h1>${esc(j.cl)} · ${esc(j.w[li()])}</h1><div class="tools" style="margin-top:6px">${chip(j)}<span class="small mute">${j.day?T(`Day ${j.day} of ${j.days}`,`Día ${j.day} de ${j.days}`):T("Starts ","Empieza ")+fdate(j.start)} · ${T("Due","Entrega")} ${fdate(j.due)}</span></div></div>
- <div class="tools"><label>${T("Assigned to","Asignado a")}<select data-assign><option value="">${T("Not assigned","Sin asignar")}</option>${SUBS.map(s=>`<option value="${s.id}" ${j.sub===s.id?"selected":""}>${esc(s.n)} · ${esc(s.tr[li()])}</option>`).join("")}</select></label><label>${T("Status","Estado")}<select data-status>${[["new",T("New","Nuevo")],["active",T("In progress","En obra")],["punch",T("Punch list","Detalles")],["done",T("Done","Terminado")]].map(([k,l])=>`<option value="${k}" ${j.st===k?"selected":""}>${l}</option>`).join("")}</select></label></div></section>
- <div class="ptabs">${tabs.map(([k,l])=>`<button data-pt="${k}" aria-current="${ptab===k}">${l}</button>`).join("")}</div>${body}`}
+ return`<section class="phead2"><div class="ph1"><button class="back" data-v="projects" aria-label="${T("Back to projects","Regresar a obras")}">←</button><h1>${esc(j.cl)} · ${esc(j.w[li()])}</h1></div>
+ <div class="ph2">${chip(j)}<span class="small mute">${j.day?T(`Day ${j.day} of ${j.days}`,`Día ${j.day} de ${j.days}`):T("Starts ","Empieza ")+fdate(j.start)} · ${T("Due","Entrega")} ${fdate(j.due)} · ${esc(j.city)}</span></div>
+ <div class="ph3"><label class="pill"><span class="sr">${T("Assigned to","Asignado a")}</span><select data-assign><option value="">${T("Not assigned","Sin asignar")}</option>${SUBS.map(s=>`<option value="${s.id}" ${j.sub===s.id?"selected":""}>${esc(s.n)}</option>`).join("")}</select></label><label class="pill"><span class="sr">${T("Status","Estado")}</span><select data-status>${[["new",T("New","Nuevo")],["active",T("In progress","En obra")],["punch",T("Punch list","Detalles")],["done",T("Done","Terminado")]].map(([k,l])=>`<option value="${k}" ${j.st===k?"selected":""}>${l}</option>`).join("")}</select></label>${j.sub?`<button class="btn g sm" data-msg="${j.sub}">${T("Message","Mensaje")}</button>`:""}</div></section>
+ <div class="ptabs">${tabs.map(([k,l,n])=>`<button data-pt="${k}" aria-current="${ptab===k}">${l}${n?`<span class="pdot" aria-label="${n==="!"?T("needs you","pendiente"):n}"></span>`:""}</button>`).join("")}</div>${body}`}
 
 function owedJobs(){return JOBS.filter(j=>j.sub&&j.pay>0&&(j.st==="done"||j.st==="punch")&&!PAID[j.id])}
 function pay(){
@@ -266,12 +278,13 @@ function subScreen(){
 /* ================= render ================= */
 function render(){
  document.documentElement.lang=L;
- $("#rO").textContent=T("Oscar (owner)","Oscar (dueño)");$("#rS").textContent=T("Subcontractor","Subcontratista");$(".note").textContent=T("Sample jobs and crew, for the demo","Trabajos y equipo de ejemplo, para el demo");
+ $("#rO").textContent=T("Oscar","Oscar");$("#rS").textContent=T("Crew","Equipo");$(".note").textContent=T("Sample jobs and crew, for the demo","Trabajos y equipo de ejemplo, para el demo");
  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
  $("#rO").setAttribute("aria-pressed",role==="owner");$("#rS").setAttribute("aria-pressed",role==="sub");
  $("#owner").classList.toggle("hide",role!=="owner");$("#nav").classList.toggle("hide",role!=="owner");$("#sub").classList.toggle("hide",role!=="sub");
  if(role==="owner"){
-  syncApprovals();const v={dash,projects,leads,crew,inbox,feed,project,pay,report,profit}[view]();$("#nav").innerHTML=nav();$("#owner").innerHTML=v;
+  syncApprovals();const v={dash,projects,leads,crew,inbox,feed,project,pay,report,profit}[view]();$("#nav").innerHTML=nav();$("#owner").innerHTML=subnav()+v;
+  const dm=$("#dmore");if(dm&&dmOpen!==null)dm.open=dmOpen;else if(dm)dm.open=innerWidth>760;if(dm)dm.ontoggle=()=>{dmOpen=dm.open;if(dm.open)drawChart()};
   if(view==="dash")drawChart();if(view==="profit")drawMoney();
   const m=$("#msgs");if(m)m.scrollTop=m.scrollHeight;
  }else{
@@ -280,8 +293,8 @@ function render(){
   $("#screen").innerHTML=subScreen();
   const ss=$("#ss");if(sview==="msgs"&&ss)ss.scrollTop=ss.scrollHeight;
  }}
-function go(v){view=v;if(v!=="project")ptab="sum";render();scrollTo({top:0})}
-function openP(id){pid=+id;view="project";ptab="sum";render();scrollTo({top:0})}
+function go(v){view=v;if(GROUP[v]==="crew")lastCrew=v;if(GROUP[v]==="biz")lastBiz=v;if(v!=="project")ptab="sum";render();scrollTo({top:0})}
+function openP(id,tab){pid=+id;view="project";ptab=tab||"sum";try{localStorage.setItem("eleph-lastp",id)}catch(e){}render();scrollTo({top:0})}
 
 /* ================= events ================= */
 document.addEventListener("click",e=>{
@@ -375,5 +388,6 @@ $("#lb").addEventListener("click",()=>$("#lb").classList.remove("open"));
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#modal").classList.remove("open");$("#lb").classList.remove("open")}});
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.classList.remove("open")});
 if(location.hash==="#sub")role="sub";
+window.ElephApp={lang:()=>L,li,jobs:()=>JOBS,img:j=>IMG(lastPh(j).src),go:v=>{role="owner";go(v)},openP:(id,tab)=>{role="owner";openP(id,tab)},openNew:()=>openNew()};
 render();
 }

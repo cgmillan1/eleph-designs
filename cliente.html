@@ -64,6 +64,36 @@ input[type=text]{min-height:50px;border-radius:12px;border:1.5px solid var(--lin
 .note{font-size:13px;color:var(--mute);text-align:center;padding:0 18px}
 :focus-visible{outline:3px solid var(--wood2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* simple first (Dec 2026): compact header with a small ring, contact buttons, 4 tabs */
+main{gap:14px;padding-top:14px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.hd h1{font-size:clamp(24px,6vw,32px)}
+.ring{position:relative;width:96px;height:96px}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-stretch:80%;line-height:1;text-align:center}
+.ring b small{display:block;font-size:11px;font-weight:600;color:var(--mute);font-stretch:100%}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cbtn.wa{border-color:#1f9d55;color:#157a41}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);margin:0 14px}
+.tabs button{all:unset;cursor:pointer;text-align:center;min-height:48px;font-weight:700;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;position:relative;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--wood)}
+.tabs button:focus-visible{outline:3px solid var(--wood2);outline-offset:-3px}
+.tabs .dotn{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wood);margin-left:5px;vertical-align:middle}
+.latest{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gal2 figure{margin:0}.gal2 img{aspect-ratio:4/5;object-fit:cover;border-radius:12px;width:100%}
+.gal2 figcaption{font-size:13px;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.qnote{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--wood);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--wood) 8%,var(--card))}
+.qnote button{all:unset;cursor:pointer;font-weight:800;color:#7a4b27;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.inst{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.inst button{all:unset;cursor:pointer;margin-left:auto;width:44px;height:44px;display:grid;place-items:center;font-size:18px;flex:none}
+.lang button{min-height:30px}
+@media(max-width:360px){.cbtn{font-size:14px}.hd{grid-template-columns:minmax(0,1fr) 84px}.ring,.ring svg{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -78,29 +108,42 @@ const T=(en,es)=>L==="es"?es:en,li=()=>L==="es"?1:0;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+Math.round(n||0).toLocaleString("en-US");
 const fdate=s=>s?new Date(s+"T12:00:00").toLocaleDateString(L==="es"?"es-MX":"en-US",{weekday:"short",month:"short",day:"numeric"}):"";
-const IMG=f=>"img/"+f+".jpg";
+const IMG=f=>"img/"+f+".webp";
 const id=+new URLSearchParams(location.search).get("p")||1,j=JOBS.find(x=>x.id===id);
+let tab="sum";
+const ICN={call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8-.4 1.6c-3.5.3-7.2-3.4-6.9-6.9l1.6-.4.8 1.8z"/>',sms:'<path d="M4 5h16v11H9l-5 4z"/>'};
+let visits=0;try{visits=+localStorage.getItem("eleph-cvisits")||0;localStorage.setItem("eleph-cvisits",visits+1)}catch(e){}
 function render(){
  document.documentElement.lang=L;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
  const m=document.getElementById("m");
  if(!j){m.innerHTML=`<section class="sec" style="margin-top:20px"><h2>${T("We could not find this project","No encontramos este proyecto")}</h2><p>${T("Text Oscar at 801-735-4184 and he will send you the right link.","Mándale texto a Oscar al 801-735-4184 y te manda el link correcto.")}</p></section>`;return}
  syncApprovals();
- const p=Math.round(j.steps.filter(s=>s.d).length/j.steps.length*100),nx=j.steps.find(s=>!s.d),last=j.ph[j.ph.length-1],sub=SUBS.find(s=>s.id===j.sub),q=QUOTES[j.id];
+ const p=Math.round(j.steps.filter(s=>s.d).length/j.steps.length*100),nx=j.steps.find(s=>!s.d),last=j.ph[j.ph.length-1],sub=SUBS.find(s=>s.id===j.sub),q=QUOTES[j.id],qWait=q&&q.st==="sent";
  const status=j.st==="done"?T("Finished","Terminado"):j.day===0?T("Starts ","Empieza el ")+fdate(j.start):T("In progress","En obra");
- m.innerHTML=`<div class="hero"><img src="${IMG(last.src)}" alt=""><div class="ov"><span class="small">${T("Hi","Hola")} ${esc(j.cl)} · ${esc(status)}</span><h1>${esc(j.w[li()])}</h1><span class="small">${esc([j.addr,j.city].filter(Boolean).join(", "))}</span></div></div>
- <section class="sec"><div class="row"><h2>${p}% ${T("done","listo")}</h2><span class="small mute">${T("Finish date","Fecha de entrega")}: <b>${fdate(j.due)}</b></span></div><div class="bar"><i id="bi" style="width:0"></i></div>
- ${nx?`<p style="margin:0">${T("Next","Siguiente")}: <b>${esc(nx[L])}</b>${nx.due?` · ${fdate(nx.due)}`:""}</p>`:`<p style="margin:0"><b>${T("All steps are done. Oscar will walk the wall with you.","Todos los pasos están listos. Oscar revisará la pared contigo.")}</b></p>`}
- ${sub?`<div class="who"><img src="img/oscar.jpg" alt=""><div><b>${T("Your team","Tu equipo")}</b><br><span class="small mute">Oscar · ${esc(sub.n.split(" ")[0])}, ${esc(sub.tr[li()].toLowerCase())}</span></div></div>`:""}</section>
- <section class="sec"><h2>${T("Steps","Pasos")}</h2><ol class="steps">${j.steps.map(s=>`<li class="${s.d?"d":s===nx?"nx":""}"><span class="dot">${s.d?"✓":""}</span><span>${esc(s[L])}</span><time>${s.due?fdate(s.due):""}</time></li>`).join("")}</ol></section>
- <section class="sec"><div class="row"><h2>${T("Photos","Fotos")}</h2><span class="small mute">${j.ph.length}</span></div><div class="gal">${j.ph.slice().reverse().map(x=>`<figure><img src="${IMG(x.src)}" alt="" loading="lazy"><figcaption>${esc(x.cap[li()]||"")}</figcaption></figure>`).join("")}</div></section>
- ${q&&q.st!=="draft"?quoteHtml(q):""}
- <section class="sec"><h2>${T("Questions?","¿Preguntas?")}</h2><p style="margin:0" class="mute">${T("Text Oscar any time. He answers fast.","Mándale texto a Oscar cuando quieras. Contesta rápido.")}</p><a class="btn dk" href="sms:8017354184">${T("Text Oscar","Mandar texto a Oscar")} · 801-735-4184</a></section>
- <p class="note">${T("Sample project for the demo. Prices, sub payments and internal notes never appear on this page.","Proyecto de ejemplo para el demo. Los costos internos, pagos a subs y notas del equipo nunca aparecen en esta página.")}</p>`;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=document.getElementById("bi");if(b)b.style.width=p+"%"}));
+ const C=2*Math.PI*42;
+ const tabs=[["sum",T("Summary","Resumen")],["steps",T("Steps","Pasos")],["photos",T("Photos","Fotos")],...(q&&q.st!=="draft"?[["quote",T("Quote","Cotización"),qWait]]:[])];
+ if(!tabs.some(t=>t[0]===tab))tab="sum";
+ let body="";
+ if(tab==="sum")body=`<section class="sec">${qWait?`<div class="qnote"><span><b>${T("Your quote is ready","Tu cotización está lista")}</b><br><span class="small mute">${T("Review it and approve it here.","Revísala y apruébala aquí.")}</span></span><button data-t="quote">${T("See quote","Ver cotización")} →</button></div>`:""}
+  <img class="latest" src="${IMG(last.src)}" alt="${esc(last.cap[li()]||T("Latest photo of your wall","Última foto de tu pared"))}">
+  ${nx?`<p style="margin:0">${T("Next","Siguiente")}: <b>${esc(nx[L])}</b>${nx.due?` · ${fdate(nx.due)}`:""}</p>`:`<p style="margin:0"><b>${T("All steps are done. Oscar will walk the wall with you.","Todos los pasos están listos. Oscar revisará la pared contigo.")}</b></p>`}
+  ${sub?`<div class="who"><img src="img/oscar.webp" alt=""><div><b>${T("Your team","Tu equipo")}</b><br><span class="small mute">Oscar · ${esc(sub.n.split(" ")[0])}, ${esc(sub.tr[li()].toLowerCase())}</span></div></div>`:""}</section>
+  ${visits>=1&&matchMedia("(max-width:760px)").matches&&!localStorage.getItem("eleph-instx")?`<section class="sec inst" id="inst"><span>📌 ${T("Tip: save this page to your home screen to check your wall any time.","Tip: guarda esta página en tu pantalla de inicio para ver tu pared cuando quieras.")}</span><button data-instx aria-label="${T("Close","Cerrar")}">✕</button></section>`:""}`;
+ if(tab==="steps")body=`<section class="sec"><ol class="steps">${j.steps.map(s=>`<li class="${s.d?"d":s===nx?"nx":""}"><span class="dot">${s.d?"✓":""}</span><span>${esc(s[L])}</span><time>${s.due?fdate(s.due):""}</time></li>`).join("")}</ol></section>`;
+ if(tab==="photos")body=`<section class="sec"><div class="gal2">${j.ph.slice().reverse().map(x=>`<figure><img src="${IMG(x.src)}" alt="" loading="lazy"><figcaption>${esc(x.cap[li()]||"")}</figcaption></figure>`).join("")}</div></section>`;
+ if(tab==="quote")body=quoteHtml(q);
+ m.innerHTML=`<section class="sec"><div class="hd"><div><span class="small mute">${T("Hi","Hola")} ${esc(j.cl)}</span><h1>${esc(j.w[li()])}</h1><span class="small">${esc(status)} · ${T("Finish","Entrega")} <b>${fdate(j.due)}</b></span><br><span class="small mute">${esc([j.addr,j.city].filter(Boolean).join(", "))}</span></div>
+  <div class="ring" role="img" aria-label="${p}% ${T("done","listo")}"><svg viewBox="0 0 96 96"><circle class="bg" cx="48" cy="48" r="42"/><circle class="fg" id="rg" cx="48" cy="48" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${p}%<small>${T("done","listo")}</small></b></div></div>
+  <div class="contact"><a class="cbtn" href="tel:+18017354184"><svg viewBox="0 0 24 24" aria-hidden="true">${ICN.call}</svg>${T("Call","Llamar")}</a><a class="cbtn wa" href="https://wa.me/18017354184" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${ICN.wa}</svg>WhatsApp</a><a class="cbtn" href="sms:+18017354184"><svg viewBox="0 0 24 24" aria-hidden="true">${ICN.sms}</svg>${T("Text","Texto")}</a></div></section>
+ <div class="tabs" role="tablist">${tabs.map(([k,l,dot])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${l}${dot?`<span class="dotn" aria-label="${T("needs you","te espera")}"></span>`:""}</button>`).join("")}</div>
+ ${body}
+ <p class="note">${T("Sample project for the demo. Internal costs, sub payments and crew notes never appear on this page.","Proyecto de ejemplo para el demo. Los costos internos, pagos a subs y notas del equipo nunca aparecen en esta página.")}</p>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=document.getElementById("rg");if(r)r.style.strokeDashoffset=C*(1-p/100)}));
  const f=document.getElementById("qa");if(f){const nm=f.querySelector("#nm"),ck=f.querySelector("#ck"),bt=f.querySelector("button");const chk=()=>bt.disabled=!(nm.value.trim().length>2&&ck.checked);nm.oninput=chk;ck.onchange=chk;
-  f.onsubmit=e=>{e.preventDefault();const a=approvals();a[j.id]={name:nm.value.trim(),at:new Date().toISOString()};try{localStorage.setItem("eleph-approvals",JSON.stringify(a))}catch(_){}q.st="approved";q.by=nm.value.trim();q.at=new Date().toISOString().slice(0,10);render();document.getElementById("qsec").scrollIntoView({behavior:"smooth"})}}}
+  f.onsubmit=e=>{e.preventDefault();const a=approvals();a[j.id]={name:nm.value.trim(),at:new Date().toISOString()};try{localStorage.setItem("eleph-approvals",JSON.stringify(a))}catch(_){}q.st="approved";q.by=nm.value.trim();q.at=new Date().toISOString().slice(0,10);render()}}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t],[data-instx]");if(!b)return;if(b.dataset.t){tab=b.dataset.t;render();scrollTo({top:0,behavior:"smooth"})}else{try{localStorage.setItem("eleph-instx","1")}catch(_){}document.getElementById("inst")?.remove()}});
 function quoteHtml(q){const ok=q.st==="approved";
- return`<section class="sec" id="qsec"><div class="row"><h2>${T("Your quote","Tu cotización")} ${esc(q.n)}</h2><span class="chip ${ok?"ok":"wait"}">${ok?T("Approved","Aprobada"):T("Waiting for you","Esperando tu aprobación")}</span></div>
+ return`<section class="sec" id="qsec"><div class="row" style="flex-wrap:wrap"><h2>${T("Your quote","Tu cotización")} <span style="white-space:nowrap">${esc(q.n)}</span></h2><span class="chip ${ok?"ok":"wait"}" style="white-space:nowrap">${ok?T("Approved","Aprobada"):T("Waiting for you","Esperando tu aprobación")}</span></div>
  <table><tbody>${q.lines.map(l=>`<tr><td>${esc(l.d[li()])}${l.q>1?` <span class="mute">× ${l.q}</span>`:""}</td><td class="n">${money(l.q*l.p)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td class="n">${money(qTotal(q))}</td></tr></tfoot></table>
  ${ok?`<p style="margin:0">✓ ${T("Approved by","Aprobada por")} <b>${esc(q.by)}</b> · ${fdate(q.at)}</p>`:`<form id="qa" style="display:grid;gap:12px"><label>${T("Your full name","Tu nombre completo")}<input type="text" id="nm" autocomplete="name"></label><label class="chk"><input type="checkbox" id="ck"><span>${T("I approve this quote and the work described above.","Apruebo esta cotización y el trabajo descrito arriba.")}</span></label><button class="btn" disabled>${T("Approve quote","Aprobar cotización")}</button></form>`}</section>`}
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("eleph-lang",L)}catch(e){}render()});
